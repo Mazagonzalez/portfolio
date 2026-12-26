@@ -14,9 +14,9 @@ const __ = useTranslations(Astro.currentLocale);
 const items = [
     { href: "/", label: __("Home"), icon: IconHome },
     { href: "/about", label: __("About"), icon: IconUser },
-    { href: "/projects", label: __("Projects"), icon: IconProjects },
+    { href: "/#projects", label: __("Projects"), icon: IconProjects },
     { href: "/blog", label: __("Blog"), icon: IconBook },
-    { href: "/skills", label: __("Skills"), icon: IconStart },
+    { href: "/#skills", label: __("Skills"), icon: IconStart },
     { href: `mailto:${email}`, label: __("Contact"), icon: IconContact },
 ];
 
@@ -27,9 +27,8 @@ const path = stripLocale(Astro.url.pathname);
 <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50" aria-label={__("Main")}>
     <ul id="dock" class="box-gen row items-center gap-1.5 sm:gap-3 px-3 sm:px-6 py-3" transition:name="dock">
         {items.map((item) => {
-            const isActive = item.href === "/"
-                ? path === "/"
-                : !item.href.startsWith("mailto:") && path.startsWith(item.href);
+            // "/#projects" is also active on the case studies (/projects/<slug>)
+            const isActive = item.href !== "/" && path.startsWith(item.href.replace("#", ""));
 
             return (
                 <li class="dock-item relative group">

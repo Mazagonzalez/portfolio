@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/internal-cear/mobile-1.webp
   - ../../assets/projects/internal-cear/mobile-2.webp
   - ../../assets/projects/internal-cear/mobile-3.webp
+notes:
+  - { by: Meetings, on: 4, text: "I see a lot of free days in this calendar." }
+  - { by: Final commit, on: 2, text: "“In progress” since the day I met it." }
 ---
 
 ## The challenge

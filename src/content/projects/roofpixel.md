@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/roofpixel/mobile-1.webp
   - ../../assets/projects/roofpixel/mobile-2.webp
   - ../../assets/projects/roofpixel/mobile-3.webp
+notes:
+  - { by: The client, on: 4, text: "“No hidden fees.” I read it three times, just in case." }
+  - { by: Copy, on: 5, text: "“Let’s talk!” Two words, eleven versions." }
 ---
 
 ## The challenge

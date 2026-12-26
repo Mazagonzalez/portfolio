@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/cbi/mobile-1.webp
   - ../../assets/projects/cbi/mobile-2.webp
   - ../../assets/projects/cbi/mobile-3.webp
+notes:
+  - { by: Sunday, on: 2, text: "At last, a project where I’m the busy one." }
+  - { by: Design, on: 3, text: "One sentence and nothing else. The hard part was not touching it." }
 ---
 
 ## The challenge

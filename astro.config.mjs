@@ -13,6 +13,14 @@ export default defineConfig({
   // language from the URL, runs as a Vercel function
   adapter: vercel(),
 
+  // These used to be pages; the home page has both sections now
+  redirects: {
+    "/projects": "/#projects",
+    "/skills": "/#skills",
+    "/es/projects": "/es#projects",
+    "/es/skills": "/es#skills",
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

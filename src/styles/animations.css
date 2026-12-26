@@ -29,7 +29,7 @@
   }
 }
 
-/* Page transitions: smoother morph for shared elements (project cover, title, dock) */
+/* Page transitions: smoother morph for shared elements (post title, dock) */
 ::view-transition-group(*) {
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

@@ -5,6 +5,7 @@
 import type { ComponentProps } from "astro/types";
 import { Font } from "astro:assets";
 import Head from "@/components/layout/head.astro";
+import PageTransition from "@/components/layout/page-transition.astro";
 import VercelInsights from "@/components/layout/vercel-insights.astro";
 import { getLocale } from "@/i18n";
 
@@ -23,10 +24,14 @@ type Props = ComponentProps<typeof Head>;
             <Font cssVariable="--font-spline-mono" />
         </Head>
         <!-- What the visitor already saw in this tab, so coming back from a case study
-             doesn't replay the meeting or tear the site down. A reload starts over -->
+             doesn't replay the meeting or tear the site down. A link to a section (/#projects) goes
+             straight to the finished one. A reload of the plain home starts over -->
         <script is:inline>
             try {
                 const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+                if (/^#(projects|skills|experience|contact)$/.test(location.hash)) {
+                    document.documentElement.classList.add("built", "met");
+                }
                 for (const key of ["built", "met"]) {
                     if (!reloaded && sessionStorage.getItem(`construction:${key}`) === "1") {
                         document.documentElement.classList.add(key);
@@ -37,6 +42,7 @@ type Props = ComponentProps<typeof Head>;
             }
         </script>
         <noscript><style is:inline>#plan, #dev, #me, #psst, body.done .again, .publish { display: none !important; }</style></noscript>
+        <PageTransition />
     </head>
     <!-- "done" is the finished site: what you get without JavaScript or with reduced motion -->
     <body class="done">

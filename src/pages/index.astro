@@ -43,7 +43,7 @@ const projects = await Promise.all(
 );
 
 let word = 0;
-const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map(({ name }) => ({ name, id: `w${word++}` })) }));
+const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map((name) => ({ name, id: `w${word++}` })) }));
 
 // The experience axis goes from the first job (0) to today (1)
 const firstYear = Math.min(...experience.map((job) => job.start));

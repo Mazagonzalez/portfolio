@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/kivo/mobile-1.webp
   - ../../assets/projects/kivo/mobile-2.webp
   - ../../assets/projects/kivo/mobile-3.webp
+notes:
+  - { by: QA, on: 5, text: "I tested every game. It took the whole weekend." }
+  - { by: Frontend, on: 6, text: "“The best antidote to screens.” Seen on a screen." }
 ---
 
 ## The challenge

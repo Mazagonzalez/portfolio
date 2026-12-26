@@ -84,4 +84,4 @@ Every pull request runs a type check and a full build in GitHub Actions, and `ma
 
 None of these features is hard on its own. The work is in the details: the blur that disappears, the palette that has to be accessible, the shader that shouldn't drain your battery. That's also the part I enjoy most.
 
-Oh, and there's at least one secret hidden on this site. If you grew up with a game controller, you might already know the code.
+Oh, and there's at least one secret hidden on this site.

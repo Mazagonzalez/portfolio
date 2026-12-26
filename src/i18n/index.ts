@@ -52,7 +52,8 @@ export function localizePath(path: string, locale: string | undefined) {
     const page = stripLocale(path);
     if (target === defaultLocale) return page;
 
-    return page === "/" ? `/${target}` : `/${target}${page}`;
+    // The home page loses its slash: "/" -> "/es", "/#skills" -> "/es#skills"
+    return `/${target}${page.replace(/^\/(?=#|$)/, "")}`;
 }
 
 // The same page in every language (empty if it only exists in English)

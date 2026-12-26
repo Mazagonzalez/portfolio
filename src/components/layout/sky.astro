@@ -20,8 +20,4 @@
         clearTimeout(timer);
         timer = setTimeout(() => sky.warp(false), 450);
     });
-
-    // Anything else (the easter egg, a hovered button) can ask for a jump:
-    // window.dispatchEvent(new CustomEvent("sky:warp", { detail: true }))
-    window.addEventListener("sky:warp", (event) => sky.warp((event as CustomEvent<boolean>).detail));
 </script>

@@ -9,7 +9,6 @@ import sharp from "sharp";
 
 import { getProjects, categoryLabels } from "@/data/projects";
 import { getPosts, getTags, formatDate } from "@/data/blog";
-import { featuredSkills } from "@/data/skills";
 import { useTranslations, defaultLocale, locales, type Locale } from "@/i18n";
 
 interface OgPage {
@@ -33,7 +32,6 @@ const sourcePath = (image?: ImageMetadata) => (image as (ImageMetadata & { fsPat
 export const getStaticPaths = (async () => {
     const projects = await getProjects();
     const posts = await getPosts();
-    const topSkills = featuredSkills[0].map((skill) => skill.name);
 
     // Every page in one language. Blog posts are written in English, so
     // their /es page reuses the English image
@@ -47,7 +45,7 @@ export const getStaticPaths = (async () => {
                     eyebrow: __("Frontend Developer"),
                     title: "Carlos Maza",
                     description: __("Building fast, thoughtful web experiences from Barranquilla, Colombia."),
-                    tags: topSkills,
+                    tags: ["Laravel", "Astro", "React", "JavaScript"],
                     signature: false,
                 },
             },
@@ -58,24 +56,6 @@ export const getStaticPaths = (async () => {
                     title: __("The long version"),
                     description: __("From planning to study Accounting to becoming a frontend developer, almost by accident."),
                     tags: ["Barranquilla, CO", "Frontend", "Per aspera ad astra"],
-                },
-            },
-            {
-                slug: "projects",
-                page: {
-                    eyebrow: __("Projects"),
-                    title: __("Things I've built"),
-                    description: __("Products and platforms from landing pages to full apps and ecommerce sites."),
-                    tags: ["Landings", "Apps", "Ecommerce"],
-                },
-            },
-            {
-                slug: "skills",
-                page: {
-                    eyebrow: __("Skills"),
-                    title: __("My toolbox"),
-                    description: __("Technologies and tools I use day-to-day, from frontend frameworks to AI-assisted workflows."),
-                    tags: featuredSkills.flat().slice(0, 6).map((skill) => skill.name),
                 },
             },
             {

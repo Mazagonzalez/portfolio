@@ -1,22 +1,15 @@
 /* Home page only (see src/layouts/construction.astro). It does not load Tailwind:
    each section starts as raw HTML and needs the browser's own default styles. */
+@import "./base.css";
 
 :root {
-    --mango: #ffbf2b;
-    --guava: #ff9eb5;
-    --ink: #1b1030;
     --err: #d8231b;
     --code-dim: #a598c4;
     --code-green: #7fdcc4;
     --dev: 348px;
     --bar: 0px;
     --slow: 1.5; /* pace: higher means more scrolling to build each section */
-    --display: var(--font-anybody);
-    --text: var(--font-onest);
     --mono: var(--font-spline-mono);
-}
-* {
-    box-sizing: border-box;
 }
 html {
     background: #fff;
@@ -146,11 +139,6 @@ main {
     cursor: grabbing !important;
     z-index: 20;
 }
-:focus-visible {
-    outline: 3px solid #1763e6;
-    outline-offset: 4px;
-}
-
 /* ---------- cursors ---------- */
 .cursors {
     position: absolute;
@@ -320,25 +308,6 @@ body:not(.live) .photo {
     display: flex;
     gap: 12px;
     flex: none;
-}
-.btn {
-    display: inline-block;
-    font: 600 17px/1 var(--text);
-    padding: 17px 24px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #fff !important;
-    text-decoration: none;
-    border: 2px solid var(--ink);
-    cursor: pointer;
-}
-.btn.alt {
-    background: transparent;
-    color: var(--ink) !important;
-}
-.btn:hover {
-    background: #fff;
-    color: var(--ink) !important;
 }
 .guides {
     position: absolute;
@@ -1010,6 +979,10 @@ dialog::backdrop {
     object-fit: cover;
     object-position: top left;
     border-radius: 10px 0 0 0;
+}
+/* It becomes the cover of the case study */
+#dlg .pics img:first-child {
+    view-transition-name: cover;
 }
 .sheet .pics img:last-child {
     position: absolute;

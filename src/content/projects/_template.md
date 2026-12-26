@@ -6,17 +6,21 @@ description: "One sentence shown in lists and in the page meta description."
 order: 99 # position in the lists (lower first)
 year: 2025 # optional
 role: Frontend developer # optional
-url: https://example.com # optional, "Visit site" button
+url: https://example.com # optional, "Visit example.com" button
 repo: https://github.com/Mazagonzalez/example # optional, "Source code" button
 stack: [Astro, Tailwind]
-accent: "#6366f1" # brand color behind the screenshots (cover and carousel)
+accent: "#8b9dff" # brand color of the page; the text on it is dark
 # Screenshots live in src/assets/projects/<slug>/ (PNG/JPG/WebP, any size;
 # Astro optimizes them). The first one is the cover and the Open Graph image.
 images:
   - ../../assets/projects/example/1.png
-# Optional phone screenshots (390x844 at 2x), shown in phone frames
+# Optional phone screenshots (390x844 at 2x)
 mobile:
   - ../../assets/projects/example/mobile-1.png
+# Optional jokes of the team on the board: a name from src/scripts/construction/cast.js,
+# the number of the image (from 2) and the text, with its Spanish in src/i18n/es.json
+notes:
+  - { by: QA, on: 2, text: "It works on my machine." }
 ---
 
 ## The challenge

@@ -32,17 +32,19 @@ src/
 ├── components/
 │   ├── backgrounds/  starfield canvas
 │   ├── blog/         post metadata (date, reading time, AI label)
-│   ├── icons/        SVG icons (skills/ for tech logos)
+│   ├── icons/        SVG icons
 │   ├── layout/       navbar and footer
-│   └── ui/           reusable pieces: card, carousel
+│   ├── projects/     board with the screens of a case study
+│   └── ui/           reusable pieces: card
 ├── content/
 │   ├── blog/       one Markdown file per post
 │   └── projects/   one Markdown file per project (case studies)
 ├── data/           content: experience, skills, social links, songs
-├── layouts/        base layout, and the home page's own (construction)
-├── pages/          home, about, projects, blog, skills, 404, rss.xml
+├── layouts/        base layout, plus the home page's (construction) and the case studies'
+├── pages/          home, about, case studies, blog, 404, rss.xml
 ├── scripts/        shared scripts; construction/ is the home page
-└── styles/         global Tailwind entry and custom CSS; construction.css
+└── styles/         global.css is the Tailwind entry; base.css is shared by the home page
+                    (construction.css) and the case studies (case-study.css)
 ```
 
 ## Home page
@@ -120,9 +122,13 @@ git switch -             # come back
    The filename becomes the URL: `/projects/<slug>`.
 2. Put the screenshots in `src/assets/projects/<slug>/` (PNG, JPG or WebP, any
    size) and list them in `images`. Astro generates responsive WebP versions,
-   and the first image is used as the cover and the social preview.
+   and the first image is used as the cover and the social preview. The others
+   and the phone ones (`mobile`) go to the board.
 3. Write the case study below the frontmatter (challenge, what you built,
-   results). It is optional; projects without it only show the gallery.
+   results). It is optional; projects without it only show the board, which goes
+   after the first `##` section.
+4. Optional: add `notes`, the jokes the team leaves on the board. Translate them
+   in `src/i18n/es.json`.
 
 The frontmatter is validated in `src/content.config.ts`, so a missing field or
 a wrong image path fails the build with a clear error.

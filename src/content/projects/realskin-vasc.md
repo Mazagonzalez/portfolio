@@ -18,6 +18,9 @@ mobile:
   - ../../assets/projects/realskin-vasc/mobile-1.webp
   - ../../assets/projects/realskin-vasc/mobile-2.webp
   - ../../assets/projects/realskin-vasc/mobile-3.webp
+notes:
+  - { by: Animations, on: 4, text: "Nobody drags that slider only once." }
+  - { by: Design, on: 6, text: "The white space is not empty. It’s working." }
 ---
 
 ## The challenge

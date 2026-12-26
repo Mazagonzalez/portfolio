@@ -8,7 +8,6 @@ import Footer from "@/components/layout/footer.astro";
 import VercelInsights from "@/components/layout/vercel-insights.astro";
 import CommandPalette from "@/components/layout/command-palette.astro";
 import Sky from "@/components/layout/sky.astro";
-import EasterEgg from "@/components/layout/easter-egg.astro";
 import LanguageSwitcher from "@/components/layout/language-switcher.astro";
 import { useTranslations, getLocale, getAlternates } from "@/i18n";
 
@@ -55,8 +54,6 @@ const alternates = Astro.props.noindex ? [] : getAlternates(Astro.url.pathname, 
 		<Footer />
 
 		<CommandPalette />
-		
-		<EasterEgg />
 
 		<VercelInsights />
 	</body>

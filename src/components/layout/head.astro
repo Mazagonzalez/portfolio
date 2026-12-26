@@ -7,7 +7,6 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: { src: string; width: number; height: number; type: string };
-	imageAlt?: string;
 	noindex?: boolean;
 	article?: { headline: string; publishedTime: Date; modifiedTime?: Date; tags: string[] };
 }
@@ -30,7 +29,6 @@ const {
 	title = "AMG - devel",
 	description = siteDescription,
 	image = { src: `/og${ogPath}.png`, width: 1200, height: 630, type: "image/png" },
-	imageAlt = title,
 	noindex = false,
 	// Blog posts: og:type "article" plus their BlogPosting node in the JSON-LD
 	article,
@@ -128,13 +126,13 @@ const jsonLd = {
 <meta property="og:image:type" content={image.type}>
 <meta property="og:image:width" content={String(image.width)}>
 <meta property="og:image:height" content={String(image.height)}>
-<meta property="og:image:alt" content={imageAlt}>
+<meta property="og:image:alt" content={title}>
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={imageURL}>
-<meta name="twitter:image:alt" content={imageAlt}>
+<meta name="twitter:image:alt" content={title}>
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

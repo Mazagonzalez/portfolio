@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/spotime/mobile-1.webp
   - ../../assets/projects/spotime/mobile-2.webp
   - ../../assets/projects/spotime/mobile-3.webp
+notes:
+  - { by: Junior 2023, on: 4, text: "The AI roasted my taste in music. It was right." }
+  - { by: 3 a.m., on: 6, text: "Don’t look at what plays at my hour." }
 ---
 
 ## The challenge
