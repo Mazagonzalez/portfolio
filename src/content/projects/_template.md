@@ -1,13 +1,15 @@
 ---
 # Copy this file as <slug>.md (the filename becomes the URL: /projects/<slug>)
 name: Project name
-category: landing # landing | app | ecommerce
+category: landing # landing | app | platform (web and mobile) | ecommerce | library
 description: "One sentence shown in lists and in the page meta description."
-order: 99 # position in the lists (lower first)
+order: 99 # lower first; the first seven with a case study are on the home page
 year: 2025 # optional
 role: Frontend developer # optional
 url: https://example.com # optional, "Visit example.com" button
 repo: https://github.com/Mazagonzalez/example # optional, "Source code" button
+appStore: https://apps.apple.com/app/id0 # optional, "App Store" button
+playStore: https://play.google.com/store/apps/details?id=com.example # optional, "Google Play" button
 stack: [Astro, Tailwind]
 accent: "#8b9dff" # brand color of the page; the text on it is dark
 # Screenshots live in src/assets/projects/<slug>/ (PNG/JPG/WebP, any size;

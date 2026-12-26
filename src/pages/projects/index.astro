@@ -1,0 +1,61 @@
+---
+// Every project. The home page only has room for the first seven, and the ones
+// without a case study link to their own site
+import { Image } from "astro:assets";
+import Layout from "@/layouts/page.astro";
+import Top from "@/components/layout/top.astro";
+import Cursor from "@/components/cursor.astro";
+import Name from "@/components/projects/name.astro";
+import { categoryLabels, getProjects, hasCaseStudy } from "@/data/projects";
+import { getLocale, localizePath, useTranslations } from "@/i18n";
+
+import "../../styles/projects.css";
+
+const locale = getLocale(Astro.currentLocale);
+const __ = useTranslations(locale);
+
+const projects = (await getProjects()).map((project) => {
+    const { id, data } = project;
+    const external = !hasCaseStudy(project);
+
+    return {
+        name: data.name,
+        kind: __(data.category === "ecommerce" ? "Online store" : categoryLabels[data.category]),
+        accent: data.accent,
+        cover: data.images[0],
+        href: external ? data.url : localizePath(`/projects/${id}`, locale),
+        site: external && data.url ? new URL(data.url).host.replace(/^www\./, "") : undefined,
+        // The name stretches on hover as far as its length allows
+        wide: Math.min(150, Math.round(1500 / data.name.length)),
+    };
+});
+---
+
+<Layout title={`${__("All projects")} — AMG`} description={__("Every site, app and store I have built, from a finance platform to a board game shop.")}>
+    <header class="head">
+        <Top />
+        <div class="title">
+            <h1>{__("All projects")}</h1>
+            <Cursor by="Final commit" text="And these are just the ones I finished." />
+        </div>
+    </header>
+
+    <main id="main">
+        <ul class="list">
+            {projects.map(({ name, kind, accent, cover, href, site, wide }, i) => (
+                <li style={`--accent:${accent};--wide:${wide}%`}>
+                    <a class="row" href={href} target={site && "_blank"} rel={site && "noopener"}>
+                        <strong><Name name={name} /></strong>
+                        <span class="kind">{kind}{site && <>, <u>{__("Visit :site", { site })}</u><span class="sr"> {__("(opens in a new tab)")}</span></>}</span>
+                        {cover && <Image class="cover" src={cover} alt="" widths={[360, 640, 960]} sizes="(max-width: 899px) 40vw, 30vw" loading={i < 4 ? "eager" : "lazy"} />}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <a class="yours" href={localizePath("/#contact", locale)}>{__("Yours goes here")}</a>
+    </main>
+</Layout>
+
+<script>
+    import "@/scripts/projects";
+</script>

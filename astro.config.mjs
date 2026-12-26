@@ -14,9 +14,7 @@ export default defineConfig({
 
   // Pages of the previous designs
   redirects: {
-    "/projects": "/#projects",
     "/skills": "/#skills",
-    "/es/projects": "/es#projects",
     "/es/skills": "/es#skills",
     "/blog": "/",
     "/blog/behind-the-scenes-of-this-portfolio": "/",

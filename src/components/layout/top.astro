@@ -5,12 +5,15 @@ import { getAlternates, getLocale, localizePath, useTranslations } from "@/i18n"
 const locale = getLocale(Astro.currentLocale);
 const __ = useTranslations(locale);
 const other = getAlternates(Astro.url.pathname, Astro.site).find((page) => page.locale !== locale)!;
-const about = localizePath("/about", locale);
+const pages = [
+    { label: __("Projects"), href: localizePath("/projects", locale) },
+    { label: __("About"), href: localizePath("/about", locale) },
+];
+const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <nav class="top" aria-label={__("Main")}>
     <a href={localizePath("/", locale)}>Carlos Maza</a>
-    <a href={localizePath("/#projects", locale)}>{__("Projects")}</a>
-    <a href={about} aria-current={Astro.url.pathname.replace(/\/$/, "") === about ? "page" : undefined}>{__("About")}</a>
+    {pages.map(({ label, href }) => <a href={href} aria-current={here === href ? "page" : undefined}>{label}</a>)}
     <a class="lang" href={new URL(other.href).pathname} hreflang={other.locale} lang={other.locale}>{other.locale === "es" ? "Español" : "English"}</a>
 </nav>

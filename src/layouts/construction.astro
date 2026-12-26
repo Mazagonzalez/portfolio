@@ -24,7 +24,8 @@ type Props = ComponentProps<typeof Head>;
         </Head>
         <!-- What the visitor already saw in this tab, so coming back from a case study
              doesn't replay the meeting or tear the site down. A link to a section (/#projects) goes
-             straight to the finished one. A reload of the plain home starts over -->
+             straight to the finished one. A finished site stays finished on reload; an unfinished
+             one stays where it was, and at the top it replays the meeting -->
         <script is:inline>
             try {
                 const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
@@ -32,7 +33,7 @@ type Props = ComponentProps<typeof Head>;
                     document.documentElement.classList.add("built", "met");
                 }
                 for (const key of ["built", "met"]) {
-                    if (!reloaded && sessionStorage.getItem(`construction:${key}`) === "1") {
+                    if ((key === "built" || !reloaded) && sessionStorage.getItem(`construction:${key}`) === "1") {
                         document.documentElement.classList.add(key);
                     }
                 }

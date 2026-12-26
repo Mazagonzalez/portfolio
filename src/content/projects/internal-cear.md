@@ -2,7 +2,7 @@
 name: CEAR Internal
 category: app
 description: "Internal tool where a small team tracks ideas, projects and tasks in list, board and calendar views."
-order: 5
+order: 7
 url: https://internal-cear.vercel.app/
 stack: [Astro, React, Tailwind, shadcn/ui, Prisma, PostgreSQL]
 accent: "#6d7cff"

@@ -1,0 +1,12 @@
+---
+// A project name in the display font, which has no Greek letters: "π" is drawn
+interface Props {
+    name: string;
+}
+
+const parts = Astro.props.name.split("π");
+---
+
+{parts.map((part, i) => (
+    <Fragment>{i > 0 && <svg class="pi" viewBox="0 0 62 54" preserveAspectRatio="none" role="img" aria-label="π"><path d="M0 0H62V15H54V54H37V15H25V54H8V15H0Z" /></svg>}{part}</Fragment>
+))}

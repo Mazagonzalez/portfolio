@@ -518,7 +518,8 @@ const home = new Scene("home", {
 }
 
 /* ---------- 2. projects ---------- */
-const grid = $("#grid");
+const grid = $("#grid"),
+    lost = PROJECTS[1].page.split("/").pop();
 const work = new Scene("projects", {
     file: __("projects.astro"),
     ok: 0.9,
@@ -527,7 +528,7 @@ const work = new Scene("projects", {
             t0: 0.485,
             t1: 0.575,
             to: 0.61,
-            title: "404: ../asets/efy-finance/1.webp",
+            title: `404: ../asets/${lost}/1.webp`,
             msg: __("The folder is called assets, with a double s."),
         },
         {
@@ -569,7 +570,7 @@ const work = new Scene("projects", {
         [0, "", __("projects.astro, reloading")],
         [0.1, "", __(":count projects in src/content", { count: PROJECTS.length })],
         [0.46, "", __("optimizing images")],
-        [0.485, "err", "✗ GET ../asets/efy-finance 404"],
+        [0.485, "err", `✗ GET ../asets/${lost} 404`],
         [0.575, "ok", __("✓ :count images loaded", { count: PROJECTS.length })],
         [0.68, "err", __("✗ :count elements at position 0, 0", { count: PROJECTS.length })],
         [0.785, "ok", "✓ position: relative"],
@@ -611,6 +612,12 @@ const work = new Scene("projects", {
             ],
         });
         s.flag(card, "wire", 0, 0.465 + i * 0.01);
+    });
+    s.piece("all", {
+        keys: [
+            { t: 0.36, at: "raw" },
+            { t: 0.43, at: "fin", by: "Final commit" },
+        ],
     });
     s.flag($('[data-f="p1"]'), "lost", 0.475, 0.575);
     s.piece("yours", {
@@ -691,8 +698,8 @@ const skills = new Scene("skills", {
         s.over = x - s.W;
     };
     for (let i = 0; i < SKILLS; i++) {
-        const a = 0.07 + i * 0.012,
-            b = 0.55 + ((i * 7) % SKILLS) * 0.007,
+        const a = 0.07 + (i / SKILLS) * 0.216,
+            b = 0.55 + (((i * 11) % SKILLS) / SKILLS) * 0.126,
             who = team[i % team.length];
         const line = (k) => (p, s) => ({
             x: s.lineX[i] - p.F.x - k * Math.min(s.over, s.W * 0.55),
@@ -711,7 +718,7 @@ const skills = new Scene("skills", {
             }),
         );
     }
-    [0, 1, 2, 3].forEach((i) =>
+    $$(".group", s.fin).forEach((_, i) =>
         s.piece("g" + i, {
             keys: [
                 { t: 0.74 + i * 0.012, at: () => ({ x: 0, y: 14 }) },
@@ -724,6 +731,11 @@ const skills = new Scene("skills", {
     s.stand("Meetings", 0.43, 0.53, 0.2, 0.66);
     s.say("Meetings", 0.44, 0.54, __("I’ll book a call about it"));
     s.say("Friday deploy", 0.27, 0.36, __("Do I ship it like this?"));
+    const server = pc.find((p) => p.f.textContent === __("Servers"));
+    if (server) {
+        s.move("Backend", 0.83, 0.95, () => ({ x: server.F.x + server.F.w * 0.5, y: server.F.y + server.F.h * 0.8 }));
+        s.say("Backend", 0.83, 0.95, __("It turned on. I took a picture of it."));
+    }
 }
 
 /* ---------- 4. experience ---------- */
@@ -1587,6 +1599,8 @@ $$("#play button").forEach((b) => (b.onclick = () => PLAY[b.dataset.m]()));
 const shipEl = $("#ship");
 $(".publish").onclick = () => {
     shipEl.classList.add("on");
+    // From here on it is published, even if they reload before closing this screen
+    remember("built", true);
     mission("publish");
     const team = TEAM,
         W = innerWidth,

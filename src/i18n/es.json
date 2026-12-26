@@ -2,7 +2,6 @@
     "I’m Carlos Maza, a frontend developer from Barranquilla, Colombia. I build fast, thoughtful web experiences.": "Soy Carlos Maza, desarrollador frontend de Barranquilla, Colombia. Creo experiencias web rápidas y bien pensadas.",
     "Skip to content": "Saltar al contenido",
     "Language": "Idioma",
-
     "Main": "Principal",
     "Home": "Inicio",
     "About": "Sobre mí",
@@ -10,11 +9,8 @@
     "Skills": "Habilidades",
     "Contact": "Contacto",
     "Search": "Buscar",
-
     "Email": "Correo",
-
     "(opens in a new tab)": "(se abre en una pestaña nueva)",
-
     "Experience": "Experiencia",
     "Web Developer": "Desarrollador web",
     "Main Developer Frontend": "Desarrollador frontend principal",
@@ -22,15 +18,11 @@
     "Download CV": "Descargar CV",
     "Stack": "Tecnologías",
     "Send an email": "Enviar un correo",
-
     "View case study": "Ver caso de estudio",
-
     "Backend & CMS": "Backend y CMS",
-
     "Results": "Resultados",
     "open": "abrir",
     "toggle": "abrir/cerrar",
-
     "How I went from planning to study Accounting to becoming a frontend developer, almost by accident.": "Cómo pasé de planear estudiar Contaduría a ser desarrollador frontend, casi por accidente.",
     "The short version: I fell into code by accident and never left. Here's the long version.": "La versión corta: llegué a la programación por accidente y nunca me fui. Esta es la versión larga.",
     "I'm a web developer from Barranquilla, Colombia, with about three years of experience building modern apps and websites. Funny thing is, I never planned to end up here — my original plan was to study Accounting.": "Soy desarrollador web de Barranquilla, Colombia, con unos tres años de experiencia creando aplicaciones y sitios web modernos. Lo curioso es que nunca planeé terminar aquí: mi plan original era estudiar Contaduría.",
@@ -41,7 +33,6 @@
     "When I'm not coding: music always playing, deep in a video game, binging a new series, or re-watching Star Wars for the hundredth time (yes, I'm that fan). I'm pretty easygoing — always down for good food and even better company.": "Cuando no estoy programando: siempre con música sonando, metido en un videojuego, maratoneando una serie nueva o viendo Star Wars por centésima vez (sí, soy ese fan). Soy bastante relajado: siempre listo para una buena comida y mejor compañía.",
     "Want to build something together?": "¿Construimos algo juntos?",
     "I'm open to new projects and teams. Tell me what you have in mind.": "Estoy abierto a nuevos proyectos y equipos. Cuéntame qué tienes en mente.",
-
     "All": "Todos",
     "Landing page": "Landing page",
     "Web app": "Aplicación web",
@@ -58,6 +49,12 @@
     "Next": "Siguiente",
     "See them all": "Verlas todas",
     "Next project": "Siguiente proyecto",
+    "See all": "Ver todos",
+    "All projects": "Todos los proyectos",
+    "Every site, app and store I have built, from a finance platform to a board game shop.": "Los sitios, apps y tiendas que he construido, desde una plataforma financiera hasta una tienda de juegos de mesa.",
+    "And these are just the ones I finished.": "Y estos son solo los que sí terminé.",
+    "Online tech retailer selling computer hardware, audio gear, and gaming accessories.": "Tienda en línea de tecnología: computadores, audio y accesorios para gaming.",
+    "Corporate site for a beverage manufacturer distributing sodas, water, and juices.": "Sitio corporativo de una empresa que fabrica y distribuye gaseosas, aguas y jugos.",
     "“No hidden fees.” I read it three times, just in case.": "«Sin costos ocultos». Lo leí tres veces, por si acaso.",
     "“Let’s talk!” Two words, eleven versions.": "«Let’s talk!» Dos palabras, once versiones.",
     "Six cents. The test account is as broke as I am.": "Seis centavos. La cuenta de prueba está tan quebrada como yo.",
@@ -68,32 +65,29 @@
     "The white space is not empty. It’s working.": "El espacio en blanco no está vacío. Está trabajando.",
     "I see a lot of free days in this calendar.": "Veo muchos días libres en este calendario.",
     "“In progress” since the day I met it.": "«En progreso» desde el día en que la conocí.",
-    "The AI roasted my taste in music. It was right.": "La IA se burló de mis gustos musicales. Tenía razón.",
+    "I’m one badge away from Master. Here I’m still a junior.": "Me falta un logro para ser Maestro. Aquí sigo siendo junior.",
     "Don’t look at what plays at my hour.": "No miren lo que suena a mi hora.",
     "I tested every game. It took the whole weekend.": "Probé todos los juegos. Me tomó todo el fin de semana.",
     "“The best antidote to screens.” Seen on a screen.": "«El mejor antídoto contra las pantallas». Visto en una pantalla.",
     ":name — screenshot :number of :total": ":name — captura :number de :total",
     ":name — mobile screenshot :number of :total": ":name — captura móvil :number de :total",
-
     "Church website for a Barranquilla community sharing worship and discipleship content.": "Sitio web de una iglesia de Barranquilla que comparte contenido de adoración y discipulado.",
     "Financial platform for personal and corporate accounts, backed by iOS and Android apps.": "Plataforma financiera para cuentas personales y empresariales, con apps para iOS y Android.",
     "Online store curating board games chosen for the experiences they create.": "Tienda en línea de juegos de mesa escogidos por las experiencias que crean.",
     "Internal tool where a small team tracks ideas, projects and tasks in list, board and calendar views.": "Herramienta interna donde un equipo pequeño organiza ideas, proyectos y tareas en vista de lista, tablero y calendario.",
     "Website for an aesthetic and vascular medicine clinic in Bucaramanga, built to turn visits into appointments.": "Sitio web de una clínica de medicina estética y vascular en Bucaramanga, pensado para convertir visitas en citas.",
-    "Personal Spotify stats: your top artists, listening streaks, a musical personality and achievements, built from your real history.": "Estadísticas personales de Spotify: tus artistas top, rachas de escucha, una personalidad musical y logros, a partir de tu historial real.",
+    "Personal Spotify stats: your top artists, listening streaks, achievements and a daily guessing game, built from your real history.": "Estadísticas personales de Spotify: tus artistas top, rachas de escucha, logros y un juego diario de adivinar canciones, a partir de tu historial real.",
     "Design and web development agency crafting branding, UI/UX, and websites for startups.": "Agencia de diseño y desarrollo web que crea branding, UI/UX y sitios web para startups.",
-
+    "Apps & deployment": "Apps y despliegue",
+    "Servers": "Servidores",
     "Tools": "Herramientas",
     "AI": "IA",
-
     "Frontend Developer": "Desarrollador frontend",
     "Building fast, thoughtful web experiences from Barranquilla, Colombia.": "Creando experiencias web rápidas y bien pensadas desde Barranquilla, Colombia.",
     "From planning to study Accounting to becoming a frontend developer, almost by accident.": "De planear estudiar Contaduría a ser desarrollador frontend, casi por accidente.",
-
     "Page not found": "Página no encontrada",
     "The page you're looking for doesn't exist or was moved.": "La página que buscas no existe o fue movida.",
     "Back to home": "Volver al inicio",
-
     "Type \":word\". Trust me": "Escribe \":word\". Confía",
     "Good. Now type \":word\" in the chat": "Bien. Ahora escribe \":word\" en el chat",
     "lightsaber": "sable",
@@ -232,6 +226,7 @@
     "✓ skills.astro compiled in 96 ms": "✓ habilidades.astro compilado en 96 ms",
     "Where’s the rest of it?": "¿Y el resto dónde está?",
     "I’ll book a call about it": "Agendo algo para verlo",
+    "It turned on. I took a picture of it.": "Prendió. Le tomé una foto.",
     "Do I ship it like this?": "¿Lo subo así?",
     "experience.astro": "experiencia.astro",
     "\"Today\" is not a date. OpenBox is heading to infinity.": "\"Hoy\" no es una fecha. OpenBox va hacia el infinito.",
@@ -343,7 +338,6 @@
     "And I wrote all those jokes": "Y yo escribiendo chistes",
     "Zzzzzz": "Zzzzzz",
     "What about me?": "¿Y yo qué?",
-
     "A friend of mine was studying programming, and out of curiosity I started messing around with a few exercises.": "Un amigo estaba estudiando programación y, por curiosidad, empecé a cacharrear con algunos ejercicios.",
     "When it was time to apply to SENA (Colombia's national training service), I picked programming as a backup option, almost as a joke... and got in.": "Cuando llegó el momento de aplicar al SENA, escogí programación como segunda opción, casi en chiste... y quedé.",
     "What started as an unexpected turn became one of the best decisions of my life.": "Lo que empezó como un giro inesperado se convirtió en una de las mejores decisiones de mi vida.",
@@ -379,5 +373,23 @@
     "On my machine it exists.": "En mi máquina sí existe.",
     "Moving it won’t bring it back.": "Moviéndolo no va a volver.",
     "This page doesn’t exist": "Esta página no existe",
-    "The team is still working out whose fault it was.": "El equipo todavía está decidiendo de quién fue la culpa."
+    "The team is still working out whose fault it was.": "El equipo todavía está decidiendo de quién fue la culpa.",
+    "Web and mobile app": "App web y móvil",
+    "Open source library": "Librería open source",
+    "Product designer and frontend developer": "Diseñador de producto y desarrollador frontend",
+    "WordPress developer": "Desarrollador WordPress",
+    "Software to sell country lots and collect their installments, with a web app for the office and a mobile app that works without signal.": "Software para vender lotes campestres y cobrar sus cuotas, con una app web para la oficina y una app móvil que funciona sin señal.",
+    "Online store of a Colombian streetwear brand, built in WordPress to match its design pixel by pixel.": "Tienda en línea de una marca colombiana de ropa urbana, montada en WordPress para que quedara igual al diseño, píxel por píxel.",
+    "An infinite library written with the digits of π, inspired by Borges, that you can read, see, walk and listen to while it grows.": "Una biblioteca infinita escrita con los dígitos de π, inspirada en Borges, que puedes leer, ver, recorrer y escuchar mientras crece.",
+    "Open source tools for Colombian data in JavaScript and PHP: tax IDs, municipalities and addresses.": "Herramientas open source para datos colombianos en JavaScript y PHP: NIT, municipios y direcciones.",
+    "I clicked every lot. None of them was mine.": "Le di clic a todos los lotes. Ninguno era mío.",
+    "I won’t say who is late. The screen will.": "Yo no digo quién está en mora. Lo dice la pantalla.",
+    "Good light. That’s my hour.": "Buena luz. Esa es mi hora.",
+    "I came with a ruler. I left without a word.": "Vine con una regla. Me fui sin decir nada.",
+    "This is how I get to a simple layout.": "Así llego yo a un diseño sencillo.",
+    "Checking them one by one. Don’t wait up.": "Los estoy revisando uno por uno. No me esperen.",
+    "Full-stack developer": "Desarrollador full stack",
+    "A web and mobile app to look after houses: what they have, what needs maintenance and how they should look.": "Una app web y móvil para cuidar casas: qué hay en cada una, qué mantenimiento le toca y cómo debe quedar.",
+    "The note that says “Test” is mine. The flowers were real.": "La nota que dice «Test» es mía. Las flores sí eran de verdad.",
+    "Air filter, every 3 months. Mine came with the apartment.": "Filtro del aire, cada 3 meses. El mío venía con el apartamento."
 }

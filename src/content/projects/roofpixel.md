@@ -2,7 +2,7 @@
 name: RoofPixel
 category: landing
 description: "Design and web development agency crafting branding, UI/UX, and websites for startups."
-order: 1
+order: 3
 role: Frontend Developer
 url: https://roofpixel.co
 stack: [Astro, React, Tailwind]

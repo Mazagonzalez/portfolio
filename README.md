@@ -37,7 +37,7 @@ src/
 │   └── projects/   one Markdown file per project (case studies)
 ├── data/           content: experience, skills, social links, songs
 ├── layouts/        the home page's (construction) and everyone else's (page)
-├── pages/          home, about, case studies, 404, social images (og)
+├── pages/          home, about, all the projects, case studies, 404, social images (og)
 ├── scripts/        one per page; construction/ is the home page
 └── styles/         base.css is shared by every page, page.css by all but the home one
 ```
@@ -120,9 +120,10 @@ stays in English. The language picked by hand is remembered
    and the first image is used as the cover and the social preview. The others
    and the phone ones (`mobile`) go to the board.
 3. Write the case study below the frontmatter (challenge, what you built,
-   results). It is optional; projects without it only show the board, which goes
-   after the first `##` section.
-4. Optional: add `notes`, the jokes the team leaves on the board. Translate them
+   results). The board goes after the first `##` section. Without it the project
+   has no page: it only appears in `/projects`, linked to its site.
+4. Pick its `order`. The first seven case studies are on the home page.
+5. Optional: add `notes`, the jokes the team leaves on the board. Translate them
    in `src/i18n/es.json`.
 
 The frontmatter is validated in `src/content.config.ts`, so a missing field or

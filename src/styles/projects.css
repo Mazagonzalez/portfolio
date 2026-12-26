@@ -1,0 +1,115 @@
+/* All the projects (see src/pages/projects/index.astro) */
+.head {
+    padding: var(--m);
+}
+.title {
+    position: relative;
+    width: fit-content;
+    margin-top: clamp(40px, 9svh, 90px);
+}
+h1 {
+    font: 800 clamp(40px, 5.2vw, 92px)/0.95 var(--display);
+    font-stretch: 125%;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+}
+.title .note {
+    left: calc(100% + 4px);
+    top: 52%;
+}
+
+.list {
+    list-style: none;
+}
+.row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    height: clamp(150px, 25svh, 230px);
+    padding: 0 var(--m);
+    overflow: hidden;
+    background: var(--accent);
+    text-decoration: none;
+}
+.row strong {
+    font: 800 clamp(34px, 6.6vw, 118px)/1 var(--display);
+    font-stretch: 70%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: font-stretch 0.5s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.row .pi {
+    width: 0.44em;
+    transition: width 0.5s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.kind {
+    font-weight: 600;
+}
+.kind u {
+    text-underline-offset: 4px;
+}
+.row .cover {
+    position: absolute;
+    right: var(--m);
+    top: 24%;
+    width: 27vw;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 0 1px #1b103024;
+    transition: translate 0.5s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+@media (hover: hover) and (min-width: 900px) {
+    .row:is(:hover, :focus-visible) .pi {
+        width: 0.64em;
+    }
+    .row:is(:hover, :focus-visible) strong {
+        font-stretch: var(--wide);
+    }
+    .row:is(:hover, :focus-visible) .cover {
+        translate: 0 -16%;
+    }
+}
+.row:focus-visible {
+    outline-offset: -8px;
+}
+.yours {
+    min-height: clamp(150px, 25svh, 230px);
+}
+
+@media (max-width: 899px) {
+    h1 {
+        white-space: normal;
+        text-wrap: balance;
+    }
+    .title .note {
+        left: 18%;
+        top: calc(100% + 2px);
+    }
+    .head {
+        padding-bottom: 84px;
+    }
+    .row {
+        height: 148px;
+    }
+    .row strong {
+        font-size: clamp(26px, 8.4vw, 60px);
+        font-stretch: 76%;
+    }
+    .row .cover {
+        width: 36vw;
+        top: auto;
+        bottom: -12px;
+    }
+    .kind {
+        max-width: 50vw;
+        font-size: 15px;
+        line-height: 1.35;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row :is(strong, .cover) {
+        transition: none;
+    }
+}

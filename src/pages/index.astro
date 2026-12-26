@@ -7,7 +7,7 @@ import { getImage } from "astro:assets";
 import Layout from "@/layouts/construction.astro";
 import avatarInk from "@/assets/profile/avatar-ink.webp";
 import { experience } from "@/data/experience";
-import { categoryLabels, getProjects } from "@/data/projects";
+import { categoryLabels, getCaseStudies } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { email, socialLinks } from "@/data/social";
 import { songs } from "@/data/songs";
@@ -19,8 +19,9 @@ const __ = useTranslations(locale);
 const cv = "/Carlos-Maza-CV.pdf";
 const avatar = await getImage({ src: avatarInk, width: 440, height: 440, format: "webp" });
 
+// The grid has room for seven; the rest are in /projects
 const projects = await Promise.all(
-    (await getProjects()).map(async ({ id, data }) => {
+    (await getCaseStudies()).slice(0, 7).map(async ({ id, data }) => {
         const cover = (width: number) =>
             getImage({ src: data.images[0], width, height: width * 0.625, fit: "cover", position: "top", format: "webp", quality: 72 });
         const [small, large] = await Promise.all([cover(560), cover(1120)]);
@@ -43,7 +44,7 @@ const projects = await Promise.all(
 );
 
 let word = 0;
-const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map((name) => ({ name, id: `w${word++}` })) }));
+const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map((name) => ({ name: __(name), id: `w${word++}` })) }));
 
 // The experience axis goes from the first job (0) to today (1)
 const firstYear = Math.min(...experience.map((job) => job.start));
@@ -143,9 +144,13 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
                 <div class="raw" aria-hidden="true">
                     <h2 data-r="h">{__("Projects")}</h2>
                     <ul>{projects.map(({ name, kind }, i) => <li><a data-r={`p${i}`}>{name}</a>, {kind.toLowerCase()}</li>)}</ul>
+                    <p><a data-r="all">{__("See all")}</a></p>
                 </div>
                 <div class="fin">
-                    <h2 class="piece drag" data-f="h">{__("Projects")}</h2>
+                    <div class="bar">
+                        <h2 class="piece drag" data-f="h">{__("Projects")}</h2>
+                        <a class="all piece drag" data-f="all" href={localizePath("/projects", locale)}>{__("See all")}</a>
+                    </div>
                     <div class="grid" id="grid">
                         {projects.map(({ id, name, kind, cover, srcset }, i) => (
                             <button type="button" class="card piece drag" data-f={`p${i}`} aria-label={__(":name, see project", { name })}><span class="shot"><img src={cover} srcset={srcset} sizes={i === 0 ? "(max-width: 899px) 90vw, 45vw" : "(max-width: 899px) 45vw, 24vw"} fetchpriority="low" decoding="async" alt="" /><svg preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M0 0 100 100M100 0 0 100" stroke="#A79FBC" stroke-width="1" vector-effect="non-scaling-stroke" /></svg><span class="alt">{__("Screenshot of :name", { name })}<br /><br />404: ../asets/{id}/1.webp</span></span><span class="cap"><b>{name}</b><span>{kind}</span></span></button>

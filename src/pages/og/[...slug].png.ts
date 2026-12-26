@@ -1,5 +1,5 @@
 // Branded Open Graph images (1200×630), generated at build time.
-// /og/index.png, /og/about.png, /og/projects/<slug>.png, … and the Spanish
+// /og/index.png, /og/about.png, /og/projects.png, /og/projects/<slug>.png, … and the Spanish
 // ones under /og/es/ (texts translated with src/i18n, like the pages)
 import type { APIRoute, GetStaticPaths, ImageMetadata } from "astro";
 import { readFile } from "node:fs/promises";
@@ -7,7 +7,7 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import sharp from "sharp";
 
-import { getProjects } from "@/data/projects";
+import { getCaseStudies } from "@/data/projects";
 import { ARROW, CAST } from "@/scripts/construction/cast.js";
 import { useTranslations, defaultLocale, locales, type Locale } from "@/i18n";
 
@@ -28,7 +28,7 @@ interface OgPage {
 const sourcePath = (image?: ImageMetadata) => (image as (ImageMetadata & { fsPath?: string }) | undefined)?.fsPath;
 
 export const getStaticPaths = (async () => {
-    const projects = await getProjects();
+    const projects = await getCaseStudies();
 
     // Every page in one language
     const pagesIn = (locale: Locale): { slug: string; page: OgPage }[] => {
@@ -51,6 +51,15 @@ export const getStaticPaths = (async () => {
                     description: __("From planning to study Accounting to becoming a frontend developer, almost by accident."),
                     color: "#ff9eb5",
                     by: "Junior 2023",
+                },
+            },
+            {
+                slug: "projects",
+                page: {
+                    title: __("All projects"),
+                    description: __("Every site, app and store I have built, from a finance platform to a board game shop."),
+                    color: "#a78bfa",
+                    by: "Final commit",
                 },
             },
             ...projects.map(({ id, data }) => ({

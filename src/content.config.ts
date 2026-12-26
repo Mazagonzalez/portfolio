@@ -11,13 +11,15 @@ const projects = defineCollection({
     schema: ({ image }) =>
         z.object({
             name: z.string(),
-            category: z.enum(["landing", "app", "ecommerce"]),
+            category: z.enum(["landing", "app", "platform", "ecommerce", "library"]),
             description: z.string().default(""),
             order: z.number(),
             year: z.number().optional(),
             role: z.string().optional(),
             url: z.url().optional(),
             repo: z.url().optional(),
+            appStore: z.url().optional(),
+            playStore: z.url().optional(),
             stack: z.array(z.string()),
             // First image is used as the cover and the Open Graph image
             images: z.array(image()).default([]),
