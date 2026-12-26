@@ -17,7 +17,7 @@ const { project } = Astro.props;
 const { data } = project;
 const [cover] = data.images;
 
-const description = data.description ? __(data.description) : __(":name — a project by Carlos Maza.", { name: data.name });
+const description = data.description ? __(data.description) : __(":name, one of my projects. I’m Carlos Maza, a frontend developer.", { name: data.name });
 
 const facts = [
     { label: __("Type"), value: __(categoryLabels[data.category]) },

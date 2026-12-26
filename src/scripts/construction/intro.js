@@ -30,7 +30,7 @@ export function playIntro({ cursorEl, setDone }) {
     ];
     const list = $("ol", box),
         title = $("h2", box),
-        NAME = __("Carlos’s portfolio");
+        NAME = __("My portfolio");
     list.innerHTML = PLANS.map(
         ([n, p], i) =>
             `<li><svg viewBox="0 0 100 130" aria-hidden="true">${p.map((d) => (Array.isArray(d) ? `<path d="${d[0]}" style="stroke:${d[1]};stroke-width:1.6"/>` : `<path d="${d}"/>`)).join("")}${i ? "" : '<text x="50" y="44">Carlos</text>'}</svg><span>${n}</span></li>`,
@@ -122,7 +122,7 @@ export function playIntro({ cursorEl, setDone }) {
     const S = [
         { w: "Meetings", t: __("Five-minute meeting"), ms: 1500, hold: 1 },
         { w: "Coffee", t: __("The last one took three hours"), ms: 1600, k: 1 },
-        { w: "Design", t: __("Carlos needs a portfolio"), ms: 1700, plan: true },
+        { w: "Design", t: __("I need a portfolio"), ms: 1700, plan: true },
         { w: "Frontend", d: 0, t: __("First, the name. Giant"), ms: 1600, hold: 1 },
         {
             w: "The client",

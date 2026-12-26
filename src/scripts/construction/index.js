@@ -477,7 +477,7 @@ const home = new Scene("home", {
             { t: 0.405, at: "fin", by: "Frontend" },
         ],
     });
-    ["Backend", "Coffee", "3 a.m.", "Junior 2023"].forEach((w, i) =>
+    ["Backend", "Coffee", "3 a.m.", "Junior 2023", "Copy"].forEach((w, i) =>
         s.piece("n" + i, {
             keys: [
                 { t: 0.195 + i * 0.011, at: "raw" },
@@ -1363,6 +1363,7 @@ function putBack(p) {
 
 /* your cursor and the chat */
 const me = $("#me"),
+    label = $("#me .tag span"),
     inp = $("#me input");
 let mx = innerWidth / 2,
     my = innerHeight / 2;
@@ -1371,6 +1372,8 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
         if (e.pointerType !== "mouse") return;
         mx = e.clientX;
         my = e.clientY;
+        /* the photo is a link, and nothing else says so */
+        label.textContent = e.target.closest?.(".photo") ? __("About") : __("You");
         me.style.display = "block";
         me.style.transform = `translate(${Math.min(mx, innerWidth - (me.classList.contains("talk") ? 250 : 60))}px,${Math.min(my, innerHeight - 70)}px)`;
     });
@@ -1413,7 +1416,7 @@ const ANSWERS = [
     [
         /contrat|trabaj|proyecto|cotiz|precio|cuest|presupuesto|vacante|hire|hiring|\bjob|work with|project|quote|price|budget/i,
         "Backend",
-        __("That’s one for Carlos. I’ll take you to his email"),
+        __("Let’s talk about that by email. I’ll take you there"),
         "contact",
     ],
     [/caf[eé]|tinto|coffee/i, "Coffee", __("Black, no sugar")],
@@ -1426,7 +1429,7 @@ const ANSWERS = [
     ],
     [/figma/i, "Design", __("I already shared the file. I think")],
     [/cent(r|er)/i, "Frontend", __("We don’t talk about that")],
-    [/carlos/i, "Junior 2023", __("He’s closer than you think")],
+    [/carlos/i, "Junior 2023", __("I’m closer than you think")],
     [/dorm|noche|hora|sleep|night|\btime\b/i, "3 a.m.", __("Sleep? One more commit")],
 ];
 const ELSE = [

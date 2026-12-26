@@ -19,7 +19,7 @@ const page = stripLocale(Astro.url.pathname);
 const ogPrefix = locale === defaultLocale ? "" : `/${locale}`;
 const ogPath = `${ogPrefix}${page.replace(/\/$/, "") || "/index"}`;
 
-const siteDescription = __("Carlos Maza — frontend developer from Barranquilla, Colombia building fast, thoughtful web experiences.");
+const siteDescription = __("I’m Carlos Maza, a frontend developer from Barranquilla, Colombia. I build fast, thoughtful web experiences.");
 
 const {
 	title = "AMG - devel",

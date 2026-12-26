@@ -62,12 +62,15 @@ const sections = ["projects", "skills", "experience", "contact"].map((id, i) => 
     label: [__("Projects"), __("Skills"), __("Experience"), __("Contact")][i],
 }));
 
+const about = { label: __("About"), href: localizePath("/about", locale) };
+const menu = [...sections.map(({ id, label }) => ({ label, href: `#${id}` })), about];
+
 // The other language, and everything else that has its own page
 const other = getAlternates(Astro.url.pathname, Astro.site).find((page) => page.locale !== locale);
 const language = other && { code: other.locale, href: new URL(other.href).pathname, label: { en: "English", es: "Español" }[other.locale] };
 const links = [
     ...socialLinks.filter((link) => link.target).map(({ label, url }) => ({ label, href: url, external: true, lang: undefined })),
-    { label: __("About"), href: localizePath("/about", locale), external: false, lang: undefined },
+    { ...about, external: false, lang: undefined },
     ...(language ? [{ label: language.label, href: language.href, external: false, lang: language.code }] : []),
 ];
 
@@ -83,7 +86,7 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
 
 <Layout
     title={__("Carlos Maza, frontend developer")}
-    description={__("The portfolio of Carlos Maza, a frontend developer from Barranquilla, Colombia. It gets designed, compiled and broken while you scroll.")}
+    description={__("I’m Carlos Maza, a frontend developer from Barranquilla, Colombia. My portfolio gets designed, compiled and broken while you scroll.")}
 >
     <section id="plan" aria-label={__("Intro: the team plans the site")}>
         <h2></h2>
@@ -106,7 +109,7 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
                     <h1 data-r="name">Carlos Maza</h1>
                     <p data-r="lead">{lead}</p>
                     <img data-r="photo" src={avatar.src} width="110" height="110" alt="" />
-                    <ul>{sections.map(({ label }, i) => <li><a data-r={`n${i}`}>{label}</a></li>)}</ul>
+                    <ul>{menu.map(({ label }, i) => <li><a data-r={`n${i}`}>{label}</a></li>)}</ul>
                     <p data-r="free">{__("Available for projects")}</p>
                     <p>
                         <button data-r="c0" tabindex="-1">{__("See projects")}</button>
@@ -116,13 +119,13 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
                     <p class="hint"><b>{__("This page has no CSS yet.")}</b><br />{__("Scroll and watch it get built.")}</p>
                 </div>
                 <div class="fin">
-                    <nav class="top" aria-label={__("Sections")}>
-                        <ul>{sections.map(({ id, label }, i) => <li><a class="piece drag" data-f={`n${i}`} href={`#${id}`}>{label}</a></li>)}</ul>
+                    <nav class="top" aria-label={__("Main")}>
+                        <ul>{menu.map(({ label, href }, i) => <li><a class="piece drag" data-f={`n${i}`} href={href}>{label}</a></li>)}</ul>
                         <button class="plain again top-again" type="button">{__("See how it was built")}</button>
                         <p class="free piece drag" data-f="free">{__("Available for projects")}</p>
                     </nav>
                     <div class="titlebox">
-                        <h1 class="name piece" data-f="name" aria-label="Carlos Maza"><span class="ln" id="l1" aria-hidden="true">Carlos</span><span class="second" aria-hidden="true"><span class="ln" id="l2">Maza</span><span class="photo piece drag" data-f="photo"><img src={avatar.src} alt="" /></span></span><span class="undef" aria-hidden="true">undefined</span></h1>
+                        <h1 class="name piece" data-f="name" aria-label="Carlos Maza"><span class="ln" id="l1" aria-hidden="true">Carlos</span><span class="second" aria-hidden="true"><span class="ln" id="l2">Maza</span><a class="photo piece drag" data-f="photo" href={about.href} tabindex="-1"><img src={avatar.src} alt="" /></a></span><span class="undef" aria-hidden="true">undefined</span></h1>
                     </div>
                     <div class="foot">
                         <p class="piece drag" data-f="lead">{lead}</p>
@@ -275,9 +278,9 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
     <!-- Site published -->
     <div id="ship" role="dialog" aria-modal="true" aria-label={__("Site published")}>
         <div class="end">
-            <h2>{__("The whole team was Carlos.")}</h2>
+            <h2>{__("The whole team was me.")}</h2>
             <p>{__("Design, frontend, backend, QA and the one at 3 a.m. The client really was someone else.")}</p>
-            <div class="row"><a class="btn" href={`mailto:${email}`}>{__("Write to Carlos")}</a><button class="btn alt" type="button" id="see">{__("See the published site")}</button></div>
+            <div class="row"><a class="btn" href={`mailto:${email}`}>{__("Write to me")}</a><button class="btn alt" type="button" id="see">{__("See the published site")}</button></div>
         </div>
     </div>
 
