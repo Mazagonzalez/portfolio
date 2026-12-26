@@ -2418,7 +2418,8 @@ function callOut(ts) {
         psst.classList.toggle("on", ok);
         psst.tabIndex = ok ? 0 : -1;
         callAt = ts + (calls ? 9000 : 1500);
-        if (!ok) psst.classList.remove("call");
+        if (ok) checkSpotify();
+        else psst.classList.remove("call");
     }
     if (!ok || visited || calls >= 3 || ts < callAt || $("dialog[open]")) return;
     const k = ts - callAt,
@@ -2426,13 +2427,44 @@ function callOut(ts) {
     if (k < 2300) {
         b.textContent = __("Psst, psst");
         psst.classList.add("call");
-    } else if (k < 5200) b.textContent = __("Over here");
+    } else if (k < 5200) b.textContent = spotify?.isPlaying ? __("I’m listening to something") : __("Over here");
     else {
         psst.classList.remove("call");
         calls++;
         callAt = ts + 13000;
     }
 }
+/* What I'm listening to on Spotify right now, or the last thing I played */
+const LIVE = $("#spotify"),
+    MOODS = [
+        __("Don’t talk to me, I’m inspired"),
+        __("If this is playing, something good is coming"),
+        __("Shhh, I’m in the zone"),
+        __("With this one the code works on the first try"),
+    ];
+let spotify = null;
+async function checkSpotify() {
+    if (document.hidden) return;
+    try {
+        const r = await fetch("/api/now-playing");
+        spotify = (r.ok && (await r.json())) || spotify;
+    } catch {
+        // Offline: what was already there stays
+    }
+    if (!spotify) return;
+    const { isPlaying, title, artist, url, cover } = spotify;
+    $$("a", LIVE).forEach((a) => (a.href = url));
+    $$("img", LIVE).forEach((im) => cover && im.src !== cover && (im.src = cover));
+    $(".state", LIVE).textContent = isPlaying ? __("Playing right now on my Spotify") : __("The last thing I played on Spotify");
+    $("div b", LIVE).textContent = title;
+    $(".who", LIVE).textContent = artist;
+    // The same song always gets the same comment
+    $(".quip i", LIVE).textContent = MOODS[[...title].reduce((n, c) => n + c.codePointAt(0), 0) % MOODS.length];
+    LIVE.classList.toggle("live", isPlaying);
+    LIVE.hidden = false;
+}
+setInterval(() => room.open && checkSpotify(), 30000);
+
 addEventListener("pointermove", (e) => {
     if (!peek && !room.open) return;
     $$(".dj").forEach((d) => {
@@ -2444,7 +2476,6 @@ addEventListener("pointermove", (e) => {
     });
 });
 
-list.style.setProperty("--n", Math.min(6, SONGS.length));
 const LI = $$("li", list),
     SEG = 10;
 let on = -1;
@@ -2468,6 +2499,7 @@ function playSong(i) {
         li = LI[i];
     li.classList.add("on");
     $(".cover", li).setAttribute("aria-pressed", "true");
+    li.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
     player.src = t.audio;
     player.volume = 0;
     const from = () => {
@@ -2504,6 +2536,7 @@ function openRoom() {
         y = r.top + r.height / 2;
     if (saber) setSaber(false);
     room.showModal();
+    checkSpotify();
     if (!REDUCED)
         room.animate(
             [

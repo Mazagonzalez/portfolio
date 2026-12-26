@@ -53,7 +53,13 @@ browser's default styles.
   `src/content`, so it works without JavaScript and with reduced motion.
 - `src/scripts/construction/index.js` is the engine, where everything depends on
   the scroll position. `intro.js` is the opening meeting.
-- The 3 a.m. songs are in `src/data/songs.ts`.
+- The 3 a.m. songs and the link to my playlist are in `src/data/songs.ts`.
+- That room also shows what I am listening to on Spotify, or the last song I
+  played, through `src/pages/api/now-playing.ts` (a Vercel function). It needs
+  `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN` in
+  Vercel; without them it stays hidden. `pnpm dev` asks the published site when
+  they are not in `.env`. To get a new refresh token, use
+  `scripts/spotify-auth.mjs` from the tag `v2`.
 
 ## Blog drafts by Gemini
 

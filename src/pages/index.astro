@@ -10,7 +10,7 @@ import { experience } from "@/data/experience";
 import { categoryLabels, getCaseStudies } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { email, socialLinks } from "@/data/social";
-import { songs } from "@/data/songs";
+import { playlist, songs } from "@/data/songs";
 import { getAlternates, getLocale, localizePath, useTranslations } from "@/i18n";
 
 const locale = getLocale(Astro.currentLocale);
@@ -263,11 +263,17 @@ const lead = __("I build fast, clear, well-thought-out interfaces. Frontend deve
     <dialog id="room" aria-labelledby="rt">
         <div class="in">
             <header><span class="dj"></span><div><h2 id="rt">{__("What I work to at 3 a.m.")}</h2><p>{__("With these songs the magic never runs out. Tap a cover and hear ten seconds.")}</p></div></header>
+            <section id="spotify" hidden>
+                <a class="cover" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="disc"><img alt="" /></span><img class="art" alt="" /></a>
+                <div><span class="state"></span><b></b><span class="who"></span><a class="open" target="_blank" rel="noopener">{__("Open in Spotify")}</a></div>
+                <p class="quip"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z"></path></svg><span><b>{__("3 a.m.")}</b><i></i></span></p>
+            </section>
             <ol id="songs">
-                {songs.map(({ title, artist, cover, url }) => (
-                    <li><button type="button" class="cover" aria-label={__("Listen to :title, by :artist", { title, artist })}><span class="disc"><img src={cover} loading="lazy" alt="" /></span><img class="art" src={cover} loading="lazy" alt="" /><span class="bar"><i></i></span></button><div data-error={__("It didn’t load. Check your connection.")}><b>{title}</b><span>{artist}</span><a href={url} target="_blank" rel="noopener">{__("Hear the full song")}</a></div></li>
+                {songs.map(({ title, artist, note, cover, url }, i) => (
+                    <li><button type="button" class="cover" aria-label={__("Listen to :title, by :artist", { title, artist })} aria-describedby={`note-${i}`}><span class="disc"><img src={cover} loading="lazy" alt="" /></span><img class="art" src={cover} loading="lazy" alt="" /><span class="bar"><i></i></span></button><div data-error={__("It didn’t load. Check your connection.")}><b>{title}</b><span>{artist}</span><a href={url} target="_blank" rel="noopener">{__("Hear the full song")}</a><p class="quip" id={`note-${i}`}><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z"></path></svg><span><b>{__("3 a.m.")}</b>{__(note)}</span></p></div></li>
                 ))}
             </ol>
+            {playlist && <p class="playlist">{__("I wish I could fit all my music here. I’m leaving you a playlist in case you’re curious.")} <a href={playlist} target="_blank" rel="noopener">{__("Open my playlist")}</a></p>}
             <button class="back" type="button">{__("Back to the site")}</button>
         </div>
     </dialog>

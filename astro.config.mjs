@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -8,9 +8,19 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   site: "https://amg-devel.vercel.app",
 
-  // Pages stay static; only the 404 (`prerender = false`), which picks its
-  // language from the URL, runs as a Vercel function
+  // Pages stay static; only routes with `prerender = false` (the 404, which
+  // picks its language from the URL, and what I'm listening to) run as Vercel
+  // functions
   adapter: vercel(),
+
+  env: {
+    schema: {
+      // Optional: without them the music room only shows its own songs
+      SPOTIFY_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_REFRESH_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
 
   // Pages of the previous designs
   redirects: {
