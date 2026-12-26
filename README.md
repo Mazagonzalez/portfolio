@@ -59,7 +59,7 @@ browser's default styles.
   `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN` in
   Vercel; without them it stays hidden. `pnpm dev` asks the published site when
   they are not in `.env`. To get a new refresh token, use
-  `scripts/spotify-auth.mjs` from the tag `v2`.
+  `scripts/spotify-auth.mjs` from the tag `v1`.
 
 ## Blog drafts by Gemini
 
@@ -103,7 +103,8 @@ shows a red check before anything reaches `main`.
 ## Design versions
 
 Every design that gets replaced is kept as a tag, so its code can leave the
-repo: `v1` is the dark portfolio with glass cards and `v2` the Star Wars home.
+repo: `v1` is the dark portfolio with glass cards, `v2` the site that builds itself
+(the current one) and `star-wars` a home that was never published.
 
 ```sh
 git switch --detach v1   # look at an old design
