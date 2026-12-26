@@ -17,10 +17,6 @@ export const localeCodes: Record<Locale, string> = { en: "en-US", es: "es-CO" };
 
 const dictionaries: Partial<Record<Locale, Record<string, string>>> = { es };
 
-// Routes that only exist in English: their links never get a /es prefix.
-// Blog posts do have a /es page (Spanish interface), but their text stays in English
-const englishOnly = ["/rss.xml"];
-
 export function getLocale(locale: string | undefined): Locale {
     return locales.includes(locale as Locale) ? (locale as Locale) : defaultLocale;
 }
@@ -38,16 +34,11 @@ export function stripLocale(path: string) {
     return path.replace(prefix, "") || "/";
 }
 
-function isTranslated(path: string) {
-    const page = stripLocale(path);
-    return !englishOnly.some((route) => page === route || page.startsWith(`${route}/`));
-}
-
-// "/about" -> "/es/about" (English has no prefix). External links, anchors
-// and English-only pages are returned untouched
+// "/about" -> "/es/about" (English has no prefix). External links and anchors
+// are returned untouched
 export function localizePath(path: string, locale: string | undefined) {
     const target = getLocale(locale);
-    if (!path.startsWith("/") || !isTranslated(path)) return path;
+    if (!path.startsWith("/")) return path;
 
     const page = stripLocale(path);
     if (target === defaultLocale) return page;
@@ -56,10 +47,8 @@ export function localizePath(path: string, locale: string | undefined) {
     return `/${target}${page.replace(/^\/(?=#|$)/, "")}`;
 }
 
-// The same page in every language (empty if it only exists in English)
+// The same page in every language
 export function getAlternates(path: string, site: URL | undefined) {
     const page = stripLocale(path);
-    return isTranslated(page)
-        ? locales.map((code) => ({ locale: code, href: new URL(localizePath(page, code), site).href }))
-        : [];
+    return locales.map((code) => ({ locale: code, href: new URL(localizePath(page, code), site).href }));
 }

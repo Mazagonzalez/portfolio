@@ -1,6 +1,6 @@
 ---
-// Layout of the case studies. Same fonts and palette as the home page, without
-// its engine: these pages are for reading.
+// Layout of every page except the home one: same fonts and palette, without its
+// engine. These pages are for reading.
 import type { ComponentProps } from "astro/types";
 import { Font } from "astro:assets";
 import Head from "@/components/layout/head.astro";
@@ -8,7 +8,7 @@ import PageTransition from "@/components/layout/page-transition.astro";
 import VercelInsights from "@/components/layout/vercel-insights.astro";
 import { getLocale, useTranslations } from "@/i18n";
 
-import "../styles/case-study.css";
+import "../styles/page.css";
 
 type Props = ComponentProps<typeof Head>;
 

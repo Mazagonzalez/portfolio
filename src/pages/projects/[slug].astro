@@ -1,9 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import Layout from "@/layouts/case-study.astro";
+import Layout from "@/layouts/page.astro";
+import Top from "@/components/layout/top.astro";
 import Board from "@/components/projects/board.astro";
 import { getProjectPaths, getProjects, categoryLabels } from "@/data/projects";
-import { useTranslations, getAlternates, getLocale, defaultLocale, localizePath } from "@/i18n";
+import { useTranslations, getLocale, defaultLocale, localizePath } from "@/i18n";
+
+import "../../styles/case-study.css";
 
 export const getStaticPaths = getProjectPaths;
 
@@ -31,7 +34,6 @@ const storyLang = locale === defaultLocale ? undefined : defaultLocale;
 
 const projects = await getProjects();
 const next = projects[(projects.findIndex(({ id }) => id === project.id) + 1) % projects.length];
-const other = getAlternates(Astro.url.pathname, Astro.site).find((alternate) => alternate.locale !== locale);
 
 // Starting size of the title, until the script stretches it to the full width
 const fit = (name: string) => `--chars:${name.length}`;
@@ -39,11 +41,7 @@ const fit = (name: string) => `--chars:${name.length}`;
 
 <Layout title={`${data.name} — AMG`} description={description}>
     <header class="hero" style={`--accent:${data.accent}`}>
-        <nav aria-label={__("Main")}>
-            <a href={localizePath("/", locale)}>Carlos Maza</a>
-            <a href={localizePath("/#projects", locale)}>{__("Projects")}</a>
-            {other && <a class="lang" href={new URL(other.href).pathname} hreflang={other.locale} lang={other.locale}>{other.locale === "es" ? "Español" : "English"}</a>}
-        </nav>
+        <Top />
 
         <h1 class="stretch" style={fit(data.name)}><span>{data.name}</span></h1>
 

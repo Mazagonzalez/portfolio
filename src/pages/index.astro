@@ -68,7 +68,6 @@ const language = other && { code: other.locale, href: new URL(other.href).pathna
 const links = [
     ...socialLinks.filter((link) => link.target).map(({ label, url }) => ({ label, href: url, external: true, lang: undefined })),
     { label: __("About"), href: localizePath("/about", locale), external: false, lang: undefined },
-    { label: __("Blog"), href: localizePath("/blog", locale), external: false, lang: undefined },
     ...(language ? [{ label: language.label, href: language.href, external: false, lang: language.code }] : []),
 ];
 

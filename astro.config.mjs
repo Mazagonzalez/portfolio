@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -13,20 +12,22 @@ export default defineConfig({
   // language from the URL, runs as a Vercel function
   adapter: vercel(),
 
-  // These used to be pages; the home page has both sections now
+  // Pages of the previous designs
   redirects: {
     "/projects": "/#projects",
     "/skills": "/#skills",
     "/es/projects": "/es#projects",
     "/es/skills": "/es#skills",
-  },
-
-  vite: {
-    plugins: [tailwindcss()],
+    "/blog": "/",
+    "/blog/behind-the-scenes-of-this-portfolio": "/",
+    "/blog/morphing-cards-shared-element-transitions-in-astro": "/",
+    "/es/blog": "/es",
+    "/es/blog/behind-the-scenes-of-this-portfolio": "/es",
+    "/es/blog/morphing-cards-shared-element-transitions-in-astro": "/es",
   },
 
   // Pages are downloaded when a link is hovered or focused, so the click
-  // navigates right away (the dock uses "viewport" to also help on phones)
+  // navigates right away
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 
   // English lives at the root and Spanish under /es (texts in src/i18n)
@@ -40,31 +41,14 @@ export default defineConfig({
     sitemap({
       // hreflang alternates between /about and /es/about
       i18n: { defaultLocale: "en", locales: { en: "en-US", es: "es-CO" } },
-      // /es/blog/<post> only translates the interface and points to the English post
-      filter: (page) => !/\/es\/blog\/[^/]+\/?$/.test(page),
     }),
   ],
 
   // Fonts are downloaded at build time and served from this domain (no
   // render-blocking request to Google), with a metric-matched fallback
   fonts: [
-    {
-      provider: fontProviders.google(),
-      name: "Libre Franklin",
-      cssVariable: "--font-franklin",
-      weights: [300, 400, 500, 700],
-      subsets: ["latin"],
-      fallbacks: ["sans-serif"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Geist Mono",
-      cssVariable: "--font-geist-mono",
-      weights: [400, 500],
-      subsets: ["latin"],
-      fallbacks: ["monospace"],
-    },
-    // Home page. Anybody needs its width axis: the name stretches while you scroll
+    // Anybody needs its width axis: the name stretches while you scroll,
+    // and the titles of the other pages fill the line
     {
       provider: fontProviders.google(),
       name: "Anybody",
@@ -94,11 +78,6 @@ export default defineConfig({
       fallbacks: ["monospace"],
     },
   ],
-
-  markdown: {
-    // Code blocks in blog posts and case studies
-    shikiConfig: { theme: "houston" },
-  },
 
   server: {
     host: true,

@@ -1,5 +1,5 @@
-/* Home page only (see src/layouts/construction.astro). It does not load Tailwind:
-   each section starts as raw HTML and needs the browser's own default styles. */
+/* Home page only (see src/layouts/construction.astro). Each
+   section starts as raw HTML and needs the browser's own default styles. */
 @import "./base.css";
 
 :root {

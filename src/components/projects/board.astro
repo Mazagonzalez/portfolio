@@ -4,7 +4,8 @@
 // is a plain gallery: every position is computed here.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { ARROW, CAST } from "@/scripts/construction/cast.js";
+import type { CAST } from "@/scripts/construction/cast.js";
+import Cursor from "@/components/cursor.astro";
 import { useTranslations } from "@/i18n";
 
 interface Props {
@@ -102,12 +103,7 @@ const frames = desktop.flat();
                             draggable="false"
                         />
                     </button>
-                    {frame.note && (
-                        <p class:list={["note", { edge: large.last(frame) }]} style={`--c:${CAST[frame.note.by]}`}>
-                            <Fragment set:html={ARROW} />
-                            <span class="tag"><b>{__(frame.note.by)}</b><span>{__(frame.note.text)}</span></span>
-                        </p>
-                    )}
+                    {frame.note && <Cursor by={frame.note.by} text={frame.note.text} class={large.last(frame) ? "edge" : undefined} />}
                 </li>
             ))}
         </ul>

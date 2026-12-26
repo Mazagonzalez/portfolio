@@ -7,7 +7,7 @@ Live: [amg-devel.vercel.app](https://amg-devel.vercel.app)
 ## Stack
 
 - [Astro 7](https://astro.build) with view transitions and content collections
-- [Tailwind CSS 4](https://tailwindcss.com)
+- Plain CSS and TypeScript, without a UI framework
 - Vercel Web Analytics and Speed Insights (production deployments only)
 
 ## Getting started
@@ -25,34 +25,29 @@ pnpm preview   # serve the production build
 ## Project structure
 
 ```text
-public/             CV, favicon and the default social image
+public/             CV and favicon
 src/
 ├── assets/
 │   └── projects/   project screenshots (optimized by Astro)
 ├── components/
-│   ├── backgrounds/  starfield canvas
-│   ├── blog/         post metadata (date, reading time, AI label)
-│   ├── icons/        SVG icons
-│   ├── layout/       navbar and footer
-│   ├── projects/     board with the screens of a case study
-│   └── ui/           reusable pieces: card
+│   ├── layout/     <head>, navigation, language detection, analytics
+│   ├── projects/   board with the screens of a case study
+│   └── cursor.astro  a cursor of the team with what it says
 ├── content/
-│   ├── blog/       one Markdown file per post
 │   └── projects/   one Markdown file per project (case studies)
 ├── data/           content: experience, skills, social links, songs
-├── layouts/        base layout, plus the home page's (construction) and the case studies'
-├── pages/          home, about, case studies, blog, 404, rss.xml
-├── scripts/        shared scripts; construction/ is the home page
-└── styles/         global.css is the Tailwind entry; base.css is shared by the home page
-                    (construction.css) and the case studies (case-study.css)
+├── layouts/        the home page's (construction) and everyone else's (page)
+├── pages/          home, about, case studies, 404, social images (og)
+├── scripts/        one per page; construction/ is the home page
+└── styles/         base.css is shared by every page, page.css by all but the home one
 ```
 
 ## Home page
 
 The home page starts as unstyled HTML and builds itself while you scroll: a team
 of Figma-like cursors arranges every piece, a code panel "compiles" and things
-break on purpose. It has its own layout, without Tailwind or the router, because
-each section needs the browser's default styles.
+break on purpose. It has its own layout because each section needs the
+browser's default styles.
 
 - `src/pages/index.astro` renders the content from `src/data` and
   `src/content`, so it works without JavaScript and with reduced motion.
@@ -60,14 +55,7 @@ each section needs the browser's default styles.
   the scroll position. `intro.js` is the opening meeting.
 - The 3 a.m. songs are in `src/data/songs.ts`.
 
-## Blog
-
-Posts live in `src/content/blog/` as Markdown (the filename is the URL:
-`/blog/<slug>`). Each one gets its Open Graph image, an entry in `/rss.xml`
-and the sitemap, and shows up in the command palette. `draft: true` keeps a
-post out of the build.
-
-### Drafts by Gemini
+## Blog drafts by Gemini
 
 Every Monday `.github/workflows/blog.yml` asks Gemini (free tier) for a new
 post and opens a pull request with it. **Nothing is published until you merge
@@ -115,6 +103,13 @@ repo: `v1` is the dark portfolio with glass cards and `v2` the Star Wars home.
 git switch --detach v1   # look at an old design
 git switch -             # come back
 ```
+
+## Languages
+
+English lives at `/` and Spanish at `/es`. A visitor with the browser in Spanish
+who arrives at an English page goes to its Spanish version; any other language
+stays in English. The language picked by hand is remembered
+(`src/components/layout/detect-language.astro`).
 
 ## Adding a project
 
