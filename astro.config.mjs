@@ -66,6 +66,35 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["monospace"],
     },
+    // Home page. Anybody needs its width axis: the name stretches while you scroll
+    {
+      provider: fontProviders.google(),
+      name: "Anybody",
+      cssVariable: "--font-anybody",
+      weights: ["100 900"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["sans-serif"],
+      options: { experimental: { variableAxis: { wdth: [["50", "150"]] } } },
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Onest",
+      cssVariable: "--font-onest",
+      weights: ["400 700"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["sans-serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Spline Sans Mono",
+      cssVariable: "--font-spline-mono",
+      weights: [400, 600],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["monospace"],
+    },
   ],
 
   markdown: {

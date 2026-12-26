@@ -1,0 +1,46 @@
+---
+// Layout of the home page only. It leaves out Tailwind, the router, the sky and
+// the dock on purpose: every section starts as unstyled HTML and the page has
+// its own cursor, menu and keyboard shortcuts.
+import type { ComponentProps } from "astro/types";
+import { Font } from "astro:assets";
+import Head from "@/components/layout/head.astro";
+import VercelInsights from "@/components/layout/vercel-insights.astro";
+import { getLocale } from "@/i18n";
+
+import "../styles/construction.css";
+
+type Props = ComponentProps<typeof Head>;
+---
+
+<!doctype html>
+<html lang={getLocale(Astro.currentLocale)}>
+    <head>
+        <Head {...Astro.props}>
+            <!-- Fonts (self-hosted, see `fonts` in astro.config.mjs) -->
+            <Font cssVariable="--font-anybody" preload />
+            <Font cssVariable="--font-onest" preload />
+            <Font cssVariable="--font-spline-mono" />
+        </Head>
+        <!-- What the visitor already saw in this tab, so coming back from a case study
+             doesn't replay the meeting or tear the site down. A reload starts over -->
+        <script is:inline>
+            try {
+                const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+                for (const key of ["built", "met"]) {
+                    if (!reloaded && sessionStorage.getItem(`construction:${key}`) === "1") {
+                        document.documentElement.classList.add(key);
+                    }
+                }
+            } catch {
+                // Storage blocked by the browser: the page starts from the beginning
+            }
+        </script>
+        <noscript><style is:inline>#plan, #dev, #me, #psst, body.done .again, .publish { display: none !important; }</style></noscript>
+    </head>
+    <!-- "done" is the finished site: what you get without JavaScript or with reduced motion -->
+    <body class="done">
+        <slot />
+        <VercelInsights />
+    </body>
+</html>

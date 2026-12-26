@@ -41,16 +41,30 @@ src/
 ├── content/
 │   ├── blog/       one Markdown file per post
 │   └── projects/   one Markdown file per project (case studies)
-├── data/           content: experience, skills, social links
-├── layouts/        base layout with SEO / Open Graph metadata
+├── data/           content: experience, skills, social links, songs
+├── layouts/        base layout, and the home page's own (construction)
 ├── pages/          home, about, projects, blog, skills, 404, rss.xml
-└── styles/         global Tailwind entry and custom CSS
+├── scripts/        shared scripts; construction/ is the home page
+└── styles/         global Tailwind entry and custom CSS; construction.css
 ```
+
+## Home page
+
+The home page starts as unstyled HTML and builds itself while you scroll: a team
+of Figma-like cursors arranges every piece, a code panel "compiles" and things
+break on purpose. It has its own layout, without Tailwind or the router, because
+each section needs the browser's default styles.
+
+- `src/pages/index.astro` renders the content from `src/data` and
+  `src/content`, so it works without JavaScript and with reduced motion.
+- `src/scripts/construction/index.js` is the engine, where everything depends on
+  the scroll position. `intro.js` is the opening meeting.
+- The 3 a.m. songs are in `src/data/songs.ts`.
 
 ## Spotify "now playing"
 
-The hero shows what I'm listening to on Spotify (or the last track played),
-served by `src/pages/api/now-playing.ts`, which runs as a Vercel function
+`now-playing.astro` shows what I'm listening to on Spotify (or the last track
+played). No page uses it at the moment. It is served by `src/pages/api/now-playing.ts`, which runs as a Vercel function
 (like the 404 page). Without credentials the widget just stays hidden.
 
 1. Create an app at the [Spotify dashboard](https://developer.spotify.com/dashboard)

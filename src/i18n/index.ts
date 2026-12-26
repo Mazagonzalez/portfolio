@@ -54,3 +54,11 @@ export function localizePath(path: string, locale: string | undefined) {
 
     return page === "/" ? `/${target}` : `/${target}${page}`;
 }
+
+// The same page in every language (empty if it only exists in English)
+export function getAlternates(path: string, site: URL | undefined) {
+    const page = stripLocale(path);
+    return isTranslated(page)
+        ? locales.map((code) => ({ locale: code, href: new URL(localizePath(page, code), site).href }))
+        : [];
+}
