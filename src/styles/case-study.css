@@ -242,7 +242,7 @@
     font: inherit;
     font-size: 16px;
     line-height: 1.2;
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 .tools button:hover {
     background: #ffffff26;

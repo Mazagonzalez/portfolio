@@ -34,7 +34,7 @@ src/
 │   ├── projects/   board with the screens of a case study
 │   └── cursor.astro  a cursor of the team with what it says
 ├── content/
-│   └── projects/   one Markdown file per project (case studies)
+│   └── projects/   one Markdown file per project (case studies), their Spanish text in es/
 ├── data/           content: experience, skills, social links, songs
 ├── layouts/        the home page's (construction) and everyone else's (page)
 ├── pages/          home, about, all the projects, case studies, 404, social images (og)
@@ -129,6 +129,7 @@ stays in English. The language picked by hand is remembered
 3. Write the case study below the frontmatter (challenge, what you built,
    results). The board goes after the first `##` section. Without it the project
    has no page: it only appears in `/projects`, linked to its site.
+   Its Spanish version goes in `src/content/projects/es/<slug>.md`, only the text.
 4. Pick its `order`. The first seven case studies are on the home page.
 5. Optional: add `notes`, the jokes the team leaves on the board. Translate them
    in `src/i18n/es.json`.

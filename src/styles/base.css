@@ -5,6 +5,17 @@
     --ink: #1b1030;
     --display: var(--font-anybody);
     --text: var(--font-onest);
+    /* The visitor's pointer is one more cursor of the team; it lights up over what can be clicked */
+    --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 22 22'%3E%3Cpath d='M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z' fill='%231b1030' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
+    --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 22 22'%3E%3Cpath d='M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z' fill='%23ffbf2b' stroke='%231b1030' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, pointer;
+}
+html {
+    cursor: var(--cursor);
+}
+a,
+button,
+summary {
+    cursor: var(--cursor-link);
 }
 * {
     box-sizing: border-box;
@@ -22,7 +33,7 @@
     color: #fff !important;
     text-decoration: none;
     border: 2px solid var(--ink);
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 .btn.alt {
     background: transparent;
