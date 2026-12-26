@@ -1,0 +1,20 @@
+---
+// A cursor of the team with what it says
+import { ARROW, CAST } from "@/scripts/construction/cast.js";
+import { useTranslations } from "@/i18n";
+
+interface Props {
+    by: keyof typeof CAST;
+    // In English: it gets translated here
+    text: string;
+    class?: string;
+}
+
+const { by, text, class: className } = Astro.props;
+const __ = useTranslations(Astro.currentLocale);
+---
+
+<p class:list={["note", className]} style={`--c:${CAST[by]}`}>
+    <Fragment set:html={ARROW} />
+    <span class="tag"><b>{__(by)}</b><span>{__(text)}</span></span>
+</p>

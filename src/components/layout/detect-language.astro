@@ -1,0 +1,45 @@
+---
+// Whoever arrives at an English page with the browser in Spanish goes to the
+// same page under /es. Any other language stays in English.
+//
+// Only in that direction: Google reads the site as an English browser, and
+// sending it out of /es would take the Spanish pages out of the results.
+import { defaultLocale, getLocale } from "@/i18n";
+
+const isEnglish = getLocale(Astro.currentLocale) === defaultLocale;
+---
+
+<!-- The language picked by hand wins from then on. Every link that changes it has hreflang -->
+<script is:inline>
+    document.addEventListener("click", (event) => {
+        const link = event.target instanceof Element && event.target.closest("a[hreflang]");
+        try {
+            if (link) localStorage.setItem("language", link.hreflang);
+        } catch {
+            // Storage blocked by the browser: the choice lasts until the visitor leaves
+        }
+    }, true);
+</script>
+
+{isEnglish && (
+    <script is:inline>
+        (() => {
+            // Links inside the site already point to the right language
+            if (document.referrer.startsWith(`${location.origin}/`)) return;
+
+            let language;
+            try {
+                language = localStorage.getItem("language");
+            } catch {
+                // Storage blocked by the browser: only its language counts
+            }
+            // The first one of the visitor's list that the site speaks
+            language ??= navigator.languages.find((code) => /^(es|en)\b/i.test(code));
+            if (!/^es\b/i.test(language)) return;
+
+            // Hidden so the English page doesn't flash while the other one loads
+            document.documentElement.style.visibility = "hidden";
+            location.replace(`/es${location.pathname.replace(/^\/$/, "")}${location.search}${location.hash}`);
+        })();
+    </script>
+)}

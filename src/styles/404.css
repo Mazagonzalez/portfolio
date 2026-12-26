@@ -1,0 +1,75 @@
+/* Page not found (see src/pages/404.astro) */
+.lost {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: var(--m);
+    background: var(--mango);
+}
+main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.digits {
+    display: flex;
+    justify-content: space-between;
+    margin: auto 0;
+    padding: 2svh 0 8svh;
+    font: 800 min(62svh, 38vw)/0.8 var(--display);
+    font-stretch: 130%;
+    letter-spacing: -0.03em;
+    user-select: none;
+}
+.digit {
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+}
+.digit.held {
+    cursor: grabbing;
+}
+.digit .note {
+    left: 46%;
+    top: 76%;
+    font: 400 17px/1.6 var(--text);
+    letter-spacing: 0;
+}
+/* The last one would be cut by the window */
+.digit:last-child .note {
+    left: 26%;
+}
+h1 {
+    margin: 0;
+    font: 800 clamp(30px, 4.6vw, 64px)/1 var(--display);
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+}
+h1 + p {
+    margin: 12px 0 24px;
+    font-size: clamp(18px, 1.9vw, 25px);
+    line-height: 1.35;
+}
+
+@media (max-width: 899px) {
+    .digits {
+        padding-bottom: 22svh;
+        font-size: 62vw;
+        font-stretch: 58%;
+    }
+    .digit .note {
+        left: 14%;
+        top: 88%;
+    }
+    .digit:nth-child(2) .note {
+        left: 20%;
+        top: 138%;
+    }
+    .digit:last-child .note {
+        left: calc(100% - 152px);
+        top: 88%;
+    }
+    .digit .tag {
+        max-width: 140px;
+    }
+}

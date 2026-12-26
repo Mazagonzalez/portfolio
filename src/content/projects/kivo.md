@@ -2,7 +2,7 @@
 name: Kivo
 category: ecommerce
 description: "Online store curating board games chosen for the experiences they create."
-order: 8
+order: 10
 url: https://juegoskivo.com/
 stack: [WordPress, WooCommerce, Elementor]
 accent: "#11a3a0"
@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/kivo/mobile-1.webp
   - ../../assets/projects/kivo/mobile-2.webp
   - ../../assets/projects/kivo/mobile-3.webp
+notes:
+  - { by: QA, on: 5, text: "I tested every game. It took the whole weekend." }
+  - { by: Frontend, on: 6, text: "“The best antidote to screens.” Seen on a screen." }
 ---
 
 ## The challenge

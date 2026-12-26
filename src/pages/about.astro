@@ -1,168 +1,138 @@
 ---
-import Layout from "@/layouts/layout.astro";
-import Card from "@/components/ui/card.astro";
-import IconUser from "@/components/icons/icon-user.astro";
-import IconBook from "@/components/icons/icon-book.astro";
-import IconWorkflow from "@/components/icons/icon-workflow.astro";
-import IconCoffee from "@/components/icons/icon-coffee.astro";
-import IconImage from "@/components/icons/icon-image.astro";
-import IconEmail from "@/components/icons/icon-email.astro";
-import IconDownload from "@/components/icons/icon-download.astro";
-import { useTranslations } from "@/i18n";
-import { experience } from "@/data/experience";
+// Carlos as the version history of a file. Every old version can be restored:
+// the whole page takes its look (src/scripts/about.ts, src/styles/about.css)
+import { Image } from "astro:assets";
+import Layout from "@/layouts/page.astro";
+import Top from "@/components/layout/top.astro";
+import Cursor from "@/components/cursor.astro";
+import avatar from "@/assets/profile/avatar-ink.webp";
 import { email } from "@/data/social";
-import { getProjects } from "@/data/projects";
+import { localizePath, useTranslations } from "@/i18n";
+
+import "../styles/about.css";
 
 const __ = useTranslations(Astro.currentLocale);
 
-// Counted from the data, so they stay true as experience and projects grow
-const firstYear = Math.min(...experience.map((item) => Number(item.period.slice(0, 4))));
-const projects = await getProjects();
+const versions = [
+    {
+        id: "accounting",
+        name: __("The plan"),
+        story: [__("I'm a web developer from Barranquilla, Colombia, with about three years of experience building modern apps and websites. Funny thing is, I never planned to end up here — my original plan was to study Accounting.")],
+        note: { by: "The client", text: "So, do you do taxes too?" },
+    },
+    {
+        id: "raw",
+        name: __("The curiosity"),
+        story: [__("A friend of mine was studying programming, and out of curiosity I started messing around with a few exercises.")],
+        note: { by: "Design", text: "I can’t look." },
+    },
+    {
+        id: "junior",
+        name: __("The backup plan"),
+        story: [
+            __("When it was time to apply to SENA (Colombia's national training service), I picked programming as a backup option, almost as a joke... and got in."),
+            __("What started as an unexpected turn became one of the best decisions of my life."),
+        ],
+        note: { by: "Junior 2023", text: "Nobody touch it, it works." },
+    },
+    {
+        id: "today",
+        name: __("Current version"),
+        story: [
+            __("These days I especially enjoy frontend development — mixing logic with design to build interfaces that feel intuitive and look good. I care about solving problems, keeping my code clean, and sweating the small visual details that make an experience feel finished."),
+            __("I'm always learning new tech and trying to get better at what I do, because constant learning is just part of building better products."),
+        ],
+    },
+] as const;
 
-const stats = [
-    { value: `${new Date().getFullYear() - firstYear}+`, label: "Years building for the web" },
-    { value: String(projects.length), label: "Projects shipped" },
-    { value: String(new Set(experience.map((item) => item.company)).size), label: "Companies I've worked with" },
-];
+// Starting size of the titles, until the script stretches them to the full width
+const fit = (text: string) => `--chars:${text.length}`;
 ---
 
 <Layout
     title={`${__("About")} — AMG`}
-    description={__("How Carlos Maza went from planning to study Accounting to becoming a frontend developer, almost by accident.")}
+    description={__("How I went from planning to study Accounting to becoming a frontend developer, almost by accident.")}
 >
-    <section class="size-screen mt-32" aria-labelledby="about-title">
-        <div class="col gap-2">
-            <div class="row items-center gap-2">
-                <IconUser class="size-7 stroke-white" />
+    <header class="intro">
+        <Top />
 
-                <h1 id="about-title" class="text-3xl font-bold">
-                    {__("About Me")}
-                </h1>
-            </div>
-
-            <p class="text-white/80 font-light max-w-sm">
-                {__("The short version: I fell into code by accident and never left. Here's the long version.")}
-            </p>
+        <div class="title">
+            <h1>
+                <span class="stretch almost" style={fit(__("Almost an"))}><span>{__("Almost an")}</span></span>{" "}
+                <span class="stretch" style={fit(__("accountant"))}><span>{__("accountant")}</span></span>
+            </h1>
+            <div class="portrait"><Image src={avatar} alt={__("Drawing of me")} width={440} height={440} loading="eager" /></div>
+            <Cursor by="Junior 2023" text="Sorry, plan B won." class="carrier" />
         </div>
 
-        <div class="py-20 col gap-5">
-            <!-- Row 1: Story + Photo -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="lg:col-span-2">
-                    <Card title={__("My Story")} component={IconBook} height="h-full" overflow={false}>
-                        <div slot="content" class="col gap-4">
-                            <p class="text-sm text-muted leading-relaxed">
-                                {__("I'm a web developer from Barranquilla, Colombia, with about three years of experience building modern apps and websites. Funny thing is, I never planned to end up here — my original plan was to study Accounting.")}
-                            </p>
+        <p>{__("The short version: I fell into code by accident and never left. Here's the long version.")}</p>
+    </header>
 
-                            <p class="text-sm text-muted leading-relaxed">
-                                {__("A friend of mine was studying programming, and out of curiosity I started messing around with a few exercises. When it was time to apply to SENA (Colombia's national training service), I picked programming as a backup option, almost as a joke... and got in. What started as an unexpected turn became one of the best decisions of my life.")}
-                            </p>
+    <main id="main">
+        <section class="history" aria-labelledby="history">
+            <h2 id="history">{__("Version history")}</h2>
+
+            <ol>
+                {versions.map((version, i) => (
+                    <li id={version.id} style={`--i:${i}`}>
+                        <div class={`card ${version.id}`} aria-hidden="true">
+                            {version.id === "accounting" && (
+                                <table>
+                                    <tr><th></th><th>A</th><th>B</th></tr>
+                                    <tr><th>1</th><td>{__("Name")}</td><td>Carlos Maza</td></tr>
+                                    <tr><th>2</th><td>{__("Job")}</td><td>{__("Accountant")}</td></tr>
+                                    <tr><th>3</th><td>{__("Vocation")}</td><td>{__("#REF!")}</td></tr>
+                                    <tr><th>4</th><td></td><td></td></tr>
+                                </table>
+                            )}
+                            {version.id === "raw" && (
+                                <div><b>Carlos Maza</b><p>{__("Hello, world.")}</p><ul><li>{__("Curious")}</li><li>{__("No CSS yet")}</li></ul><u>{__("Click here")}</u></div>
+                            )}
+                            {version.id === "junior" && (
+                                <div><b>★ Carlos Maza ★</b><p>{__("Programming student")}</p><i>z-index: 999999</i></div>
+                            )}
+                            {version.id === "today" && (
+                                <div><b>Carlos<br />Maza</b><p>{__("Frontend Developer")}</p><Image src={avatar} alt="" width={300} height={300} /></div>
+                            )}
+                            {"note" in version && <Cursor {...version.note} />}
                         </div>
-                    </Card>
-                </div>
 
-                <Card headerContent={false} overflow={false}>
-                    <div slot="content" class="relative h-68 w-full center-content overflow-hidden rounded-lg border border-dashed border-white/15 bg-white/2" aria-hidden="true">
-                        <div class="col items-center gap-2 text-center">
-                            <IconImage class="size-6 stroke-white/20" />
-                            <span class="text-xs text-white/50">{__("Photo coming soon")}</span>
+                        <div class="text">
+                            <h3>{version.name}</h3>
+                            {version.story.map((paragraph) => <p>{paragraph}</p>)}
+                            {version.id !== "today" && <button class="btn alt restore" type="button" data-restore={version.id} hidden>{__("Restore this version")}</button>}
                         </div>
-                    </div>
-                </Card>
-            </div>
-
-            <!-- Row 2: Quote + Today + Photo -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <Card headerContent={false} height="h-40 md:h-80">
-                    <figure slot="content" class="size-full center-content col gap-2 text-center px-7 absolute-center">
-                        <blockquote lang="la" class="text-xl font-semibold tracking-wide">
-                            <p>"Per Aspera Ad Astra"</p>
-                        </blockquote>
-
-                        <figcaption class="text-xs text-white/50">
-                            {__("Through hardships, to the stars — the line I keep coming back to.")}
-                        </figcaption>
-                    </figure>
-                </Card>
-
-                <Card title={__("What I Do Today")} component={IconWorkflow}>
-                    <div slot="content" class="col gap-3">
-                        <p class="text-sm text-muted leading-relaxed">
-                            {__("These days I especially enjoy frontend development — mixing logic with design to build interfaces that feel intuitive and look good. I care about solving problems, keeping my code clean, and sweating the small visual details that make an experience feel finished.")}
-                        </p>
-
-                        <p class="text-sm text-muted leading-relaxed">
-                            {__("I'm always learning new tech and trying to get better at what I do, because constant learning is just part of building better products.")}
-                        </p>
-                    </div>
-                </Card>
-
-                <div class="md:col-span-2 lg:col-span-1">
-                    <Card headerContent={false} overflow={false}>
-                        <div slot="content" class="relative h-68 w-full center-content overflow-hidden rounded-lg border border-dashed border-white/15 bg-white/2" aria-hidden="true">
-                            <div class="col items-center gap-2 text-center">
-                                <IconImage class="size-6 stroke-white/20" />
-                                <span class="text-xs text-white/50">{__("Photo coming soon")}</span>
-                            </div>
-                        </div>
-                    </Card>
-                </div>
-            </div>
-
-            <!-- Row 3: Numbers -->
-            <dl class="grid grid-cols-3 gap-3 md:gap-5">
-                {stats.map((stat) => (
-                    <div class="box-gen p-4 md:p-5 col-reverse justify-end gap-1">
-                        <dt class="text-xs text-muted leading-snug">{__(stat.label)}</dt>
-                        <dd class="text-2xl md:text-3xl font-bold">{stat.value}</dd>
-                    </div>
+                    </li>
                 ))}
-            </dl>
+            </ol>
+        </section>
 
-            <!-- Row 4: Off the clock + Photo -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="lg:col-span-2">
-                    <Card title={__("Off the Clock")} component={IconCoffee} height="h-full" overflow={false}>
-                        <div slot="content" class="col gap-4">
-                            <p class="text-sm text-muted leading-relaxed">
-                                {__("When I'm not coding: music always playing, deep in a video game, binging a new series, or re-watching Star Wars for the hundredth time (yes, I'm that fan). I'm pretty easygoing — always down for good food and even better company.")}
-                            </p>
-                        </div>
-                    </Card>
-                </div>
+        <section class="off" aria-labelledby="off">
+            <h2 id="off">{__("Off the Clock")}</h2>
+            <p>{__("When I'm not coding: music always playing, deep in a video game, binging a new series, or re-watching Star Wars for the hundredth time (yes, I'm that fan). I'm pretty easygoing — always down for good food and even better company.")}</p>
 
-                <Card headerContent={false} overflow={false} height="h-fit">
-                    <div slot="content" class="relative h-40 w-full center-content overflow-hidden rounded-lg border border-dashed border-white/15 bg-white/2" aria-hidden="true">
-                        <div class="col items-center gap-2 text-center">
-                            <IconImage class="size-6 stroke-white/20" />
-                            <span class="text-xs text-white/50">{__("Photo coming soon")}</span>
-                        </div>
-                    </div>
-                </Card>
-            </div>
+            <figure>
+                <blockquote class="stretch" style={fit("Per aspera ad astra")} lang="la"><span>Per aspera ad astra</span></blockquote>
+                <figcaption>{__("Through hardships, to the stars — the line I keep coming back to.")}</figcaption>
+            </figure>
+        </section>
+    </main>
 
-            <!-- Row 5: Call to action -->
-            <Card headerContent={false} height="h-fit">
-                <div slot="content" class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-                    <div class="col gap-1">
-                        <h2 class="text-xl font-semibold">{__("Want to build something together?")}</h2>
-                        <p class="text-sm text-muted">{__("I'm open to new projects and teams. Tell me what you have in mind.")}</p>
-                    </div>
-
-                    <div class="row flex-wrap gap-2 shrink-0">
-                        <a href={`mailto:${email}`} class="button-main w-fit! px-5">
-                            <IconEmail class="size-4 stroke-zinc-400" />
-                            <span class="text-sm">{__("Send an email")}</span>
-                        </a>
-
-                        <a href="/Carlos-Maza-CV.pdf" download class="button-main w-fit! px-5">
-                            <IconDownload class="size-4 stroke-zinc-400" />
-                            <span class="text-sm">{__("Download CV")}</span>
-                        </a>
-                    </div>
-                </div>
-            </Card>
+    <footer class="hire">
+        <h2>{__("Want to build something together?")}</h2>
+        <p>{__("I'm open to new projects and teams. Tell me what you have in mind.")}</p>
+        <div class="ctas">
+            <a class="btn" href={`mailto:${email}`}>{__("Send an email")}</a>
+            <a class="btn alt" href="/Carlos-Maza-CV.pdf" download>{__("Download CV")}</a>
+            <a class="btn alt" href={localizePath("/#projects", Astro.currentLocale)}>{__("See projects")}</a>
         </div>
-    </section>
+    </footer>
+
+    <div class="restored" role="status">
+        <p hidden>{__("You’re looking at an old version of me.")} <button type="button">{__("Back to today")}</button></p>
+    </div>
 </Layout>
+
+<script>
+    import "@/scripts/about";
+</script>

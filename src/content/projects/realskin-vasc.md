@@ -2,7 +2,7 @@
 name: REAL Skin Vasc
 category: landing
 description: "Website for an aesthetic and vascular medicine clinic in Bucaramanga, built to turn visits into appointments."
-order: 4
+order: 11
 role: Frontend Developer
 url: https://realskin-vasc.vercel.app/
 stack: [Astro, Tailwind]
@@ -18,6 +18,9 @@ mobile:
   - ../../assets/projects/realskin-vasc/mobile-1.webp
   - ../../assets/projects/realskin-vasc/mobile-2.webp
   - ../../assets/projects/realskin-vasc/mobile-3.webp
+notes:
+  - { by: Animations, on: 4, text: "Nobody drags that slider only once." }
+  - { by: Design, on: 6, text: "The white space is not empty. It’s working." }
 ---
 
 ## The challenge

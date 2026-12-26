@@ -2,7 +2,7 @@
 name: CEAR Internal
 category: app
 description: "Internal tool where a small team tracks ideas, projects and tasks in list, board and calendar views."
-order: 5
+order: 7
 url: https://internal-cear.vercel.app/
 stack: [Astro, React, Tailwind, shadcn/ui, Prisma, PostgreSQL]
 accent: "#6d7cff"
@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/internal-cear/mobile-1.webp
   - ../../assets/projects/internal-cear/mobile-2.webp
   - ../../assets/projects/internal-cear/mobile-3.webp
+notes:
+  - { by: Meetings, on: 4, text: "I see a lot of free days in this calendar." }
+  - { by: Final commit, on: 2, text: "“In progress” since the day I met it." }
 ---
 
 ## The challenge

@@ -1,0 +1,12 @@
+---
+// Opening a project carries its cover from one page to the other. Both pages
+// need this, and inline: from a linked stylesheet the browser reads it too late.
+---
+
+<style is:inline>
+    @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+            navigation: auto;
+        }
+    }
+</style>

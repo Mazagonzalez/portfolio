@@ -1,0 +1,34 @@
+---
+// Layout of every page except the home one: same fonts and palette, without its
+// engine. These pages are for reading.
+import type { ComponentProps } from "astro/types";
+import { Font } from "astro:assets";
+import Head from "@/components/layout/head.astro";
+import PageTransition from "@/components/layout/page-transition.astro";
+import VercelInsights from "@/components/layout/vercel-insights.astro";
+import { getLocale, useTranslations } from "@/i18n";
+
+import "../styles/page.css";
+
+type Props = ComponentProps<typeof Head>;
+
+const locale = getLocale(Astro.currentLocale);
+const __ = useTranslations(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+    <head>
+        <Head {...Astro.props}>
+            <!-- Fonts (self-hosted, see `fonts` in astro.config.mjs) -->
+            <Font cssVariable="--font-anybody" preload />
+            <Font cssVariable="--font-onest" preload />
+        </Head>
+        <PageTransition />
+    </head>
+    <body>
+        <a class="skip" href="#main">{__("Skip to content")}</a>
+        <slot />
+        <VercelInsights />
+    </body>
+</html>

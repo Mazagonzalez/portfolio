@@ -1,14 +1,13 @@
 ---
-import Layout from "@/layouts/layout.astro";
-import Carousel from "@/components/ui/carousel.astro";
-import PhoneGallery from "@/components/ui/phone-gallery.astro";
-import IconArrowUpRight from "@/components/icons/icon-arrow-up-right.astro";
-import IconChevron from "@/components/icons/icon-chevron.astro";
-import IconGithub from "@/components/icons/icon-github.astro";
-import { render } from "astro:content";
-
-import { getProjectPaths, projectTransition, categoryLabels } from "@/data/projects";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/page.astro";
+import Top from "@/components/layout/top.astro";
+import Board from "@/components/projects/board.astro";
+import Name from "@/components/projects/name.astro";
+import { getProjectPaths, getCaseStudies, categoryLabels } from "@/data/projects";
 import { useTranslations, getLocale, defaultLocale, localizePath } from "@/i18n";
+
+import "../../styles/case-study.css";
 
 export const getStaticPaths = getProjectPaths;
 
@@ -17,120 +16,92 @@ const __ = useTranslations(locale);
 
 const { project } = Astro.props;
 const { data } = project;
-const transition = projectTransition(project.id);
-const { Content } = await render(project);
-const hasContent = Boolean(project.body?.trim());
+const [cover] = data.images;
 
-const description = data.description ? __(data.description) : __(":name — a project by Carlos Maza.", { name: data.name });
+const description = data.description ? __(data.description) : __(":name, one of my projects. I’m Carlos Maza, a frontend developer.", { name: data.name });
 
-const details = [
-    { label: __("Year"), value: data.year },
-    { label: __("Role"), value: data.role && __(data.role) },
+const facts = [
     { label: __("Type"), value: __(categoryLabels[data.category]) },
-].filter((detail) => detail.value);
+    { label: __("Role"), value: data.role && __(data.role) },
+    { label: __("Year"), value: data.year },
+    { label: __("Stack"), value: data.stack.join(", ") },
+].filter((fact) => fact.value);
+
+const stores = [["App Store", data.appStore], ["Google Play", data.playStore]].filter(([, href]) => href);
+
+// The board goes between the first section of the case study and the rest, so
+// the Markdown is split at its "##" headings
+const [opening, ...story] = (project.rendered?.html ?? "").split(/(?=<h2)/).filter((part) => part.trim());
+// Case studies are written in English
+const storyLang = locale === defaultLocale ? undefined : defaultLocale;
+
+const projects = await getCaseStudies();
+const next = projects[(projects.findIndex(({ id }) => id === project.id) + 1) % projects.length];
+
+// Starting size of the title, until the script stretches it to the full width
+const fit = (name: string) => `--chars:${name.length}`;
 ---
 
-<Layout
-    title={`${data.name} — AMG`}
-    description={description}
->
-    <article class="size-screen mt-32 pb-20 col gap-6" aria-labelledby="project-title">
-        <div class="col gap-3">
-            <div class="row items-center flex-wrap gap-4">
-                <a
-                    href={localizePath("/projects", locale)}
-                    aria-label={__("Back to projects")}
-                    class="rotate-180 -mr-2"
-                >
-                    <IconChevron class="size-6 stroke-muted hover:stroke-white" />
-                </a>
+<Layout title={`${data.name} — AMG`} description={description}>
+    <header class="hero" style={`--accent:${data.accent}`}>
+        <Top />
 
-                <h1 id="project-title" class="text-3xl font-bold" transition:name={transition.title}>
-                    {data.name}
-                </h1>
+        <h1 class="stretch" style={fit(data.name)}><span><Name name={data.name} /></span></h1>
 
+        <div class="intro">
+            <p>{description}</p>
+            <div class="ctas">
                 {data.url && (
-                    <a
-                        href={data.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="button-main w-fit! px-5 stroke-muted hover:stroke-white"
-                    >
-                        <span>{__("Visit site")}</span>
-                        <span class="sr-only">{__("(opens in a new tab)")}</span>
-                        <IconArrowUpRight class="size-4" />
-                    </a>
+                    <a class="btn" href={data.url} target="_blank" rel="noopener">{__("Visit :site", { site: new URL(data.url).host.replace(/^www\./, "") })}<span class="sr"> {__("(opens in a new tab)")}</span></a>
                 )}
-
-                {data.repo && (
-                    <a
-                        href={data.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="button-main w-fit! px-5 stroke-muted hover:stroke-white"
-                    >
-                        <IconGithub class="size-4" />
-                        <span>{__("Source code")}</span>
-                        <span class="sr-only">{__("(opens in a new tab)")}</span>
-                    </a>
-                )}
-            </div>
-
-            {data.description && (
-                <p class="text-white/80 font-light max-w-2xl">
-                    {description}
-                </p>
-            )}
-        </div>
-
-        <!-- Same brand-color backdrop as the cover in the lists, so one morphs into the other -->
-        <div
-            class="relative mt-6 overflow-hidden rounded-xl px-3 pt-3 sm:px-8 sm:pt-8 md:px-12 md:pt-12 pb-1 bg-[color-mix(in_oklab,var(--accent)_38%,#0f0f12)]"
-            style={`--accent: ${data.accent}`}
-            transition:name={transition.cover}
-        >
-            <div class="absolute inset-0 bg-[radial-gradient(130%_110%_at_0%_0%,var(--accent),transparent_70%)]"></div>
-
-            <div class="relative">
-                <Carousel images={data.images} alt={data.name} url={data.url} />
-            </div>
-        </div>
-
-        <div class="grid md:grid-cols-4 gap-8">
-            <dl class="col gap-5 md:order-last">
-                {details.map((detail) => (
-                    <div class="col gap-1">
-                        <dt class="text-xs text-muted uppercase tracking-wider">{detail.label}</dt>
-                        <dd class="text-sm">{detail.value}</dd>
-                    </div>
+                {stores.map(([label, href]) => (
+                    <a class="btn alt" href={href} target="_blank" rel="noopener">{label}<span class="sr"> {__("(opens in a new tab)")}</span></a>
                 ))}
-
-                <div class="col gap-2">
-                    <dt class="text-xs text-muted uppercase tracking-wider">{__("Stack")}</dt>
-                    <dd>
-                        <ul class="row flex-wrap gap-1.5">
-                            {data.stack.map((tech) => (
-                                <li class="box-gen rounded-full! text-xs text-muted py-1 px-3">
-                                    {tech}
-                                </li>
-                            ))}
-                        </ul>
-                    </dd>
-                </div>
-            </dl>
-
-            <!-- Case studies are written in English -->
-            {hasContent && (
-                <div class="prose-case md:col-span-3" lang={locale === defaultLocale ? undefined : defaultLocale}>
-                    <Content />
-                </div>
-            )}
+                {data.repo && (
+                    <a class="btn alt" href={data.repo} target="_blank" rel="noopener">{__("Source code")}<span class="sr"> {__("(opens in a new tab)")}</span></a>
+                )}
+            </div>
         </div>
 
-        {data.mobile.length > 0 && (
-            <div class="pt-8">
-                <PhoneGallery images={data.mobile} alt={data.name} />
+        {cover && (
+            <Image
+                class="cover"
+                src={cover}
+                alt={__("Home page of :name", { name: data.name })}
+                widths={[640, 1120, 1440, 1920]}
+                sizes="94vw"
+                loading="eager"
+                fetchpriority="high"
+            />
+        )}
+    </header>
+
+    <main id="main">
+        <dl class="facts">
+            {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+
+        {opening && <section class="story opening" lang={storyLang} set:html={opening} />}
+
+        {data.images.length + data.mobile.length > 1 && (
+            <div style={`--accent:${data.accent}`}>
+                <Board name={data.name} screens={data.images} phones={data.mobile} notes={data.notes} />
             </div>
         )}
-    </article>
+
+        {story.map((part) => <section class="story" lang={storyLang} set:html={part} />)}
+    </main>
+
+    <footer class="after">
+        <a class="next" href={localizePath(`/projects/${next.id}`, locale)} style={`--accent:${next.data.accent}`}>
+            <span>{__("Next project")}</span>
+            <strong class="stretch" style={fit(next.data.name)}><span><Name name={next.data.name} /></span></strong>
+            {next.data.images[0] && <Image class="cover" src={next.data.images[0]} alt="" widths={[640, 1120]} sizes="(max-width: 899px) 90vw, 60vw" loading="lazy" />}
+        </a>
+        <a class="yours" href={localizePath("/#contact", locale)}>{__("Yours goes here")}</a>
+    </footer>
 </Layout>
+
+<script>
+    import "@/scripts/case-study";
+</script>

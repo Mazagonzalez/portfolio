@@ -1,0 +1,111 @@
+---
+// Everything inside <head> that every page shares: SEO, Open Graph and JSON-LD
+import DetectLanguage from "@/components/layout/detect-language.astro";
+import { email, socialLinks } from "@/data/social";
+import { useTranslations, getLocale, getAlternates, defaultLocale, localeCodes, stripLocale } from "@/i18n";
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: { src: string; width: number; height: number; type: string };
+	noindex?: boolean;
+}
+
+const locale = getLocale(Astro.currentLocale);
+const __ = useTranslations(locale);
+const page = stripLocale(Astro.url.pathname);
+
+// Each page gets its generated Open Graph image: /about -> /og/about.png, /es/about -> /og/es/about.png
+const ogPrefix = locale === defaultLocale ? "" : `/${locale}`;
+const ogPath = `${ogPrefix}${page.replace(/\/$/, "") || "/index"}`;
+
+const siteDescription = __("I’m Carlos Maza, a frontend developer from Barranquilla, Colombia. I build fast, thoughtful web experiences.");
+
+const {
+	title = "AMG - devel",
+	description = siteDescription,
+	image = { src: `/og${ogPath}.png`, width: 1200, height: 630, type: "image/png" },
+	noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteURL = new URL("/", Astro.site).href;
+const imageURL = new URL(image.src, Astro.site).href;
+
+// The same page in every language, for hreflang
+const alternates = noindex ? [] : getAlternates(Astro.url.pathname, Astro.site);
+const ogLocale = (code: string) => localeCodes[getLocale(code)].replace("-", "_");
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Person",
+			"@id": `${siteURL}#person`,
+			name: "Carlos Maza",
+			jobTitle: "Frontend Developer",
+			url: siteURL,
+			email: `mailto:${email}`,
+			description: siteDescription,
+			sameAs: socialLinks.filter((link) => link.target).map((link) => link.url),
+		},
+		{
+			"@type": "WebSite",
+			"@id": `${siteURL}#website`,
+			url: siteURL,
+			name: "AMG - devel",
+			publisher: { "@id": `${siteURL}#person` },
+		},
+		{
+			"@type": "WebPage",
+			"@id": `${canonicalURL.href}#webpage`,
+			url: canonicalURL.href,
+			name: title,
+			description,
+			inLanguage: localeCodes[locale],
+			isPartOf: { "@id": `${siteURL}#website` },
+			about: { "@id": `${siteURL}#person` },
+		},
+	],
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<DetectLanguage />
+<meta name="generator" content={Astro.generator} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
+{alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+{noindex && <meta name="robots" content="noindex" />}
+<!-- Fonts, different in each layout -->
+<slot />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Open Graph -->
+<meta property="og:locale" content={ogLocale(locale)}>
+{alternates.filter((alternate) => alternate.locale !== locale).map((alternate) => <meta property="og:locale:alternate" content={ogLocale(alternate.locale)}>)}
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonicalURL}>
+<meta property="og:site_name" content="AMG - devel">
+<meta property="og:image" content={imageURL}>
+<meta property="og:image:secure_url" content={imageURL}>
+<meta property="og:image:type" content={image.type}>
+<meta property="og:image:width" content={String(image.width)}>
+<meta property="og:image:height" content={String(image.height)}>
+<meta property="og:image:alt" content={title}>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={imageURL}>
+<meta name="twitter:image:alt" content={title}>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

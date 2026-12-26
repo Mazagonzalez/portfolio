@@ -1,5 +1,5 @@
-// What Carlos is listening to on Spotify (or the last track he played).
-// Runs on demand as a Vercel function; responses are cached at the edge.
+// What I'm listening to on Spotify, or the last song I played. Runs on demand
+// as a Vercel function; responses are cached at the edge.
 import type { APIRoute } from "astro";
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } from "astro:env/server";
 
@@ -10,14 +10,6 @@ interface SpotifyTrack {
     artists: { name: string }[];
     album: { images: { url: string; width: number }[] };
     external_urls: { spotify: string };
-}
-
-export interface NowPlaying {
-    isPlaying: boolean;
-    title: string;
-    artist: string;
-    url: string;
-    cover?: string;
 }
 
 const API = "https://api.spotify.com/v1/me/player";
@@ -36,10 +28,10 @@ async function getAccessToken() {
     return (await response.json()).access_token as string;
 }
 
-function toNowPlaying(track: SpotifyTrack, isPlaying: boolean): NowPlaying {
-    // Smallest cover that is still sharp at 2x for a 40px thumbnail
+function toSong(track: SpotifyTrack, isPlaying: boolean) {
+    // Smallest cover that is still sharp at 2x
     const images = [...track.album.images].sort((a, b) => a.width - b.width);
-    const cover = images.find((image) => image.width >= 64) ?? images.at(-1);
+    const cover = images.find((image) => image.width >= 240) ?? images.at(-1);
 
     return {
         isPlaying,
@@ -50,21 +42,21 @@ function toNowPlaying(track: SpotifyTrack, isPlaying: boolean): NowPlaying {
     };
 }
 
-async function fetchNowPlaying(): Promise<NowPlaying | null> {
+async function fetchSong() {
     const headers = { Authorization: `Bearer ${await getAccessToken()}` };
 
     // 204 means nothing is playing; podcasts and ads have no `item.album`
     const current = await fetch(`${API}/currently-playing`, { headers });
     if (current.status === 200) {
         const data = await current.json();
-        if (data.item?.album) return toNowPlaying(data.item, data.is_playing);
+        if (data.item?.album) return toSong(data.item, data.is_playing);
     }
 
     const recent = await fetch(`${API}/recently-played?limit=1`, { headers });
     if (!recent.ok) return null;
 
     const track = (await recent.json()).items?.[0]?.track;
-    return track ? toNowPlaying(track, false) : null;
+    return track ? toSong(track, false) : null;
 }
 
 const json = (body: unknown, maxAge: number) =>
@@ -77,12 +69,14 @@ const json = (body: unknown, maxAge: number) =>
     });
 
 export const GET: APIRoute = async () => {
-    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) {
-        return json(null, 3600);
-    }
-
     try {
-        return json(await fetchNowPlaying(), 30);
+        if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) {
+            if (!import.meta.env.DEV) return json(null, 3600);
+            // Without keys on this computer, `pnpm dev` asks the published site
+            const published = await fetch(new URL("/api/now-playing", import.meta.env.SITE));
+            return json(published.ok ? await published.json() : null, 0);
+        }
+        return json(await fetchSong(), 30);
     } catch (error) {
         console.error(error);
         return json(null, 60);

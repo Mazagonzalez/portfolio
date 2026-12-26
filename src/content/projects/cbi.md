@@ -2,7 +2,7 @@
 name: CBI
 category: landing
 description: "Church website for a Barranquilla community sharing worship and discipleship content."
-order: 3
+order: 5
 url: https://cbi-theta.vercel.app/
 stack: [Astro, React, Tailwind]
 accent: "#a78bfa"
@@ -17,6 +17,9 @@ mobile:
   - ../../assets/projects/cbi/mobile-1.webp
   - ../../assets/projects/cbi/mobile-2.webp
   - ../../assets/projects/cbi/mobile-3.webp
+notes:
+  - { by: Sunday, on: 2, text: "At last, a project where I’m the busy one." }
+  - { by: Design, on: 3, text: "One sentence and nothing else. The hard part was not touching it." }
 ---
 
 ## The challenge

@@ -1,6 +1,10 @@
 ---
-import Layout from "@/layouts/layout.astro";
-import { useTranslations, localizePath } from "@/i18n";
+import Layout from "@/layouts/page.astro";
+import Top from "@/components/layout/top.astro";
+import Cursor from "@/components/cursor.astro";
+import { localizePath, useTranslations } from "@/i18n";
+
+import "../styles/404.css";
 
 // Vercel sends every missing URL to this one page, so it renders on demand:
 // that way it sees the requested path and answers in Spanish under /es
@@ -8,49 +12,40 @@ export const prerender = false;
 
 const __ = useTranslations(Astro.currentLocale);
 
-const links = [
-    { href: "/projects", label: __("Projects") },
-    { href: "/blog", label: __("Blog") },
-    { href: "/about", label: __("About") },
-    { href: "/skills", label: __("Skills") },
-];
+// Each one defends itself, and says something else when you move its digit
+const suspects = [
+    { digit: "4", by: "Frontend", text: "The link is fine. Ask Backend.", moved: "Hey, that was aligned." },
+    { digit: "0", by: "Final commit", text: "I deleted it. It said “unused”.", moved: "Take it. I didn’t see anything." },
+    { digit: "4", by: "Backend", text: "On my machine it exists.", moved: "Moving it won’t bring it back." },
+] as const;
 ---
 
 <Layout
     title={`${__("Page not found")} — AMG`}
     description={__("The page you're looking for doesn't exist or was moved.")}
-    image={{ src: "/OG.png", width: 2400, height: 1254, type: "image/png" }}
+    image={{ src: "/og/index.png", width: 1200, height: 630, type: "image/png" }}
     noindex
 >
-    <section class="size-screen min-h-screen center-content col gap-6 text-center" aria-labelledby="not-found-title">
-        <p class="text-8xl md:text-9xl font-bold tracking-tight text-white/10 select-none" aria-hidden="true">
-            404
-        </p>
+    <div class="lost">
+        <Top />
 
-        <div class="col items-center gap-2 -mt-4">
-            <h1 id="not-found-title" class="text-3xl font-bold">
-                {__("Lost in space")}
-            </h1>
-
-            <p class="text-white/80 font-light max-w-sm">
-                {__("This page doesn't exist or was moved. Let's get you back on track.")}
-            </p>
-        </div>
-
-        <a href={localizePath("/", Astro.currentLocale)} class="button-main w-fit! px-6">
-            <span>{__("Back to home")}</span>
-        </a>
-
-        <nav aria-label={__("Other pages")}>
-            <ul class="row gap-4 text-sm text-muted">
-                {links.map((link) => (
-                    <li>
-                        <a href={localizePath(link.href, Astro.currentLocale)} class="inline-block px-1 py-2 hover:text-white transition-colors">
-                            {link.label}
-                        </a>
-                    </li>
+        <main id="main">
+            <div class="digits" aria-hidden="true">
+                {suspects.map(({ digit, by, text, moved }) => (
+                    <div class="digit" data-moved={__(moved)}><span>{digit}</span><Cursor by={by} text={text} /></div>
                 ))}
-            </ul>
-        </nav>
-    </section>
+            </div>
+
+            <h1>{__("This page doesn’t exist")}</h1>
+            <p>{__("The team is still working out whose fault it was.")}</p>
+            <div class="ctas">
+                <a class="btn" href={localizePath("/", Astro.currentLocale)}>{__("Back to home")}</a>
+                <a class="btn alt" href={localizePath("/#projects", Astro.currentLocale)}>{__("See projects")}</a>
+            </div>
+        </main>
+    </div>
 </Layout>
+
+<script>
+    import "@/scripts/404";
+</script>

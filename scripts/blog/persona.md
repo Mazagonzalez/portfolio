@@ -15,7 +15,7 @@ of experience building websites and web apps. He got into programming almost by 
 - Cares about performance, accessibility, clean code and the small visual details
   that make an interface feel finished.
 - This portfolio uses Astro 7 with view transitions, a command palette (Ctrl/Cmd + K),
-  generated Open Graph images, a Spotify "now playing" widget and a WebGL background.
+  generated Open Graph images and a home page that builds itself while you scroll.
 
 # Things I've run into
 

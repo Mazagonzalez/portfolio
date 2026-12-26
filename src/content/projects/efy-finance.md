@@ -15,6 +15,9 @@ mobile:
   - ../../assets/projects/efy-finance/mobile-1.webp
   - ../../assets/projects/efy-finance/mobile-2.webp
   - ../../assets/projects/efy-finance/mobile-3.webp
+notes:
+  - { by: 3 a.m., on: 2, text: "Six cents. The test account is as broke as I am." }
+  - { by: QA, on: 3, text: "I converted zero into zero. It works perfectly." }
 ---
 
 ## The challenge

@@ -1,11 +1,302 @@
 ---
-import Hero from "@/components/sections/home/hero.astro"
-import Information from "@/components/sections/home/information.astro"
-import Layout from "@/layouts/layout.astro"
+// The home page builds itself while you scroll (src/scripts/construction).
+// Each section has the same content twice: `.raw` is the unstyled HTML it starts
+// from (hidden from screen readers) and `.fin` the finished design. `data-r` and
+// `data-f` pair the pieces the cursors carry from one to the other.
+import { getImage } from "astro:assets";
+import Layout from "@/layouts/construction.astro";
+import avatarInk from "@/assets/profile/avatar-ink.webp";
+import { experience } from "@/data/experience";
+import { categoryLabels, getCaseStudies } from "@/data/projects";
+import { skillGroups } from "@/data/skills";
+import { email, socialLinks } from "@/data/social";
+import { playlist, songs } from "@/data/songs";
+import { getAlternates, getLocale, localizePath, useTranslations } from "@/i18n";
+
+const locale = getLocale(Astro.currentLocale);
+const __ = useTranslations(locale);
+
+const cv = "/Carlos-Maza-CV.pdf";
+const avatar = await getImage({ src: avatarInk, width: 440, height: 440, format: "webp" });
+
+// The grid has room for seven; the rest are in /projects
+const projects = await Promise.all(
+    (await getCaseStudies()).slice(0, 7).map(async ({ id, data }) => {
+        const cover = (width: number) =>
+            getImage({ src: data.images[0], width, height: width * 0.625, fit: "cover", position: "top", format: "webp", quality: 72 });
+        const [small, large] = await Promise.all([cover(560), cover(1120)]);
+        const phone = data.mobile[0] && (await getImage({ src: data.mobile[0], width: 300, height: 649, fit: "cover", position: "top", format: "webp", quality: 66 }));
+
+        return {
+            id,
+            name: data.name,
+            kind: __(data.category === "ecommerce" ? "Online store" : categoryLabels[data.category]),
+            description: __(data.description),
+            stack: data.stack,
+            url: data.url,
+            accent: data.accent,
+            page: localizePath(`/projects/${id}`, locale),
+            cover: large.src,
+            srcset: `${small.src} 560w, ${large.src} 1120w`,
+            phone: phone?.src,
+        };
+    }),
+);
+
+let word = 0;
+const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map((name) => ({ name: __(name), id: `w${word++}` })) }));
+
+// The experience axis goes from the first job (0) to today (1)
+const firstYear = Math.min(...experience.map((job) => job.start));
+const onAxis = (year?: number) => (year ? (year - firstYear) / 3.96 : 1);
+const jobs = experience.map((job) => ({
+    company: job.company,
+    role: __(job.role),
+    start: job.start,
+    end: job.end,
+    period: job.end ? `${job.start}–${job.end}` : __("since :year", { year: job.start }),
+    style: `margin-left:${onAxis(job.start) * 100}%;width:${(onAxis(job.end) - onAxis(job.start)) * 100}%;--b:var(--${job.end ? "guava" : "mango"})`,
+}));
+
+const sections = ["projects", "skills", "experience", "contact"].map((id, i) => ({
+    id,
+    label: [__("Projects"), __("Skills"), __("Experience"), __("Contact")][i],
+}));
+
+const about = { label: __("About"), href: localizePath("/about", locale) };
+const menu = [...sections.map(({ id, label }) => ({ label, href: `#${id}` })), about];
+
+// The other language, and everything else that has its own page
+const other = getAlternates(Astro.url.pathname, Astro.site).find((page) => page.locale !== locale);
+const language = other && { code: other.locale, href: new URL(other.href).pathname, label: { en: "English", es: "Español" }[other.locale] };
+const links = [
+    ...socialLinks.filter((link) => link.target).map(({ label, url }) => ({ label, href: url, external: true, lang: undefined })),
+    { ...about, external: false, lang: undefined },
+    ...(language ? [{ label: language.label, href: language.href, external: false, lang: language.code }] : []),
+];
+
+// Read by the script. "<" is escaped so no text can close the tag
+const data = JSON.stringify({
+    projects: projects.map(({ name, description, stack, url, accent, page, cover, phone }) => ({ name, description, stack, url, accent, page, cover, phone })),
+    jobs: jobs.map(({ start, end }) => ({ start, end })),
+    songs: songs.map(({ start, audio }) => ({ start, audio })),
+}).replace(/</g, "\\u003c");
+
+const lead = __("I build fast, clear, well-thought-out interfaces. Frontend developer in Barranquilla, Colombia.");
 ---
 
-<Layout>
-    <Hero />
+<Layout
+    title={__("Carlos Maza, frontend developer")}
+    description={__("I’m Carlos Maza, a frontend developer from Barranquilla, Colombia. My portfolio gets designed, compiled and broken while you scroll.")}
+>
+    <section id="plan" aria-label={__("Intro: the team plans the site")}>
+        <h2></h2>
+        <ol></ol>
+        {language && (
+            <a class="lang" href={language.href} hreflang={language.code} lang={language.code} aria-label={language.label}><span class="full">{language.label}</span><span class="short">{language.code.toUpperCase()}</span></a>
+        )}
+        <div class="go">
+            <button type="button" class="seen">{__("See the finished site")}</button>
+            <button type="button">{__("Skip the meeting")}</button>
+        </div>
+    </section>
 
-    <Information />
+    <main>
+        <section class="scene" id="home" style="--len:460" aria-label={__("Home")}>
+            <div class="stage">
+                <div class="paint"></div>
+                <div class="marquee"></div>
+                <div class="raw" aria-hidden="true">
+                    <h1 data-r="name">Carlos Maza</h1>
+                    <p data-r="lead">{lead}</p>
+                    <img data-r="photo" src={avatar.src} width="110" height="110" alt="" />
+                    <ul>{menu.map(({ label }, i) => <li><a data-r={`n${i}`}>{label}</a></li>)}</ul>
+                    <p data-r="free">{__("Available for projects")}</p>
+                    <p>
+                        <button data-r="c0" tabindex="-1">{__("See projects")}</button>
+                        <button data-r="c1" tabindex="-1">{__("Download CV")}</button>
+                    </p>
+                    <hr class="hint" style="width:auto" />
+                    <p class="hint"><b>{__("This page has no CSS yet.")}</b><br />{__("Scroll and watch it get built.")}</p>
+                </div>
+                <div class="fin">
+                    <nav class="top" aria-label={__("Main")}>
+                        <ul>{menu.map(({ label, href }, i) => <li><a class="piece drag" data-f={`n${i}`} href={href}>{label}</a></li>)}</ul>
+                        <button class="plain again top-again" type="button">{__("See how it was built")}</button>
+                        <p class="free piece drag" data-f="free">{__("Available for projects")}</p>
+                    </nav>
+                    <div class="titlebox">
+                        <h1 class="name piece" data-f="name" aria-label="Carlos Maza"><span class="ln" id="l1" aria-hidden="true">Carlos</span><span class="second" aria-hidden="true"><span class="ln" id="l2">Maza</span><a class="photo piece drag" data-f="photo" href={about.href} tabindex="-1"><img src={avatar.src} alt="" /></a></span><span class="undef" aria-hidden="true">undefined</span></h1>
+                    </div>
+                    <div class="foot">
+                        <p class="piece drag" data-f="lead">{lead}</p>
+                        <div class="ctas"><a class="btn piece drag" data-f="c0" href="#projects">{__("See projects")}</a><a class="btn alt piece drag" data-f="c1" href={cv} download>{__("Download CV")}</a></div>
+                    </div>
+                </div>
+                <div class="guides" aria-hidden="true"></div>
+                <div class="cursors" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="scene" id="projects" style="--len:500" aria-label={__("Projects")}>
+            <div class="stage">
+                <div class="paint"></div>
+                <div class="raw" aria-hidden="true">
+                    <h2 data-r="h">{__("Projects")}</h2>
+                    <ul>{projects.map(({ name, kind }, i) => <li><a data-r={`p${i}`}>{name}</a>, {kind.toLowerCase()}</li>)}</ul>
+                    <p><a data-r="all">{__("See all")}</a></p>
+                </div>
+                <div class="fin">
+                    <div class="bar">
+                        <h2 class="piece drag" data-f="h">{__("Projects")}</h2>
+                        <a class="all piece drag" data-f="all" href={localizePath("/projects", locale)}>{__("See all")}</a>
+                    </div>
+                    <div class="grid" id="grid">
+                        {projects.map(({ id, name, kind, cover, srcset }, i) => (
+                            <button type="button" class="card piece drag" data-f={`p${i}`} aria-label={__(":name, see project", { name })}><span class="shot"><img src={cover} srcset={srcset} sizes={i === 0 ? "(max-width: 899px) 90vw, 45vw" : "(max-width: 899px) 45vw, 24vw"} fetchpriority="low" decoding="async" alt="" /><svg preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M0 0 100 100M100 0 0 100" stroke="#A79FBC" stroke-width="1" vector-effect="non-scaling-stroke" /></svg><span class="alt">{__("Screenshot of :name", { name })}<br /><br />404: ../asets/{id}/1.webp</span></span><span class="cap"><b>{name}</b><span>{kind}</span></span></button>
+                        ))}
+                        <a class="yours piece drag" data-f="yours" href="#contact">{__("Yours goes here")}</a>
+                    </div>
+                </div>
+                <div class="cursors" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="scene" id="skills" style="--len:430" aria-label={__("Skills")}>
+            <div class="stage">
+                <div class="paint"></div>
+                <div class="marquee"></div>
+                <div class="raw" aria-hidden="true">
+                    <h2 data-r="h">{__("Skills")}</h2>
+                    <ul>{groups.map(({ skills }) => skills.map(({ id, name }) => <li><span data-r={id}>{name}</span></li>))}</ul>
+                </div>
+                <div class="fin">
+                    <h2 class="piece drag" data-f="h">{__("Skills")}</h2>
+                    {groups.map(({ name, skills }, i) => (
+                        <div class="group">
+                            <h3 class="piece" data-f={`g${i}`}>{name}</h3>
+                            <ul class="words">{skills.map(({ id, name }) => <li class="piece drag" data-f={id}>{name}</li>)}</ul>
+                        </div>
+                    ))}
+                </div>
+                <div class="cursors" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="scene" id="experience" style="--len:380" aria-label={__("Experience")}>
+            <div class="stage">
+                <div class="paint"></div>
+                <div class="raw" aria-hidden="true">
+                    <h2 data-r="h">{__("Experience")}</h2>
+                    <table border="1" cellpadding="4" id="rawj">
+                        <tbody>
+                            <tr><th>{__("Company")}</th><th>{__("Position")}</th><th>{__("From")}</th><th>{__("To")}</th></tr>
+                            {jobs.map(({ company, role, start, end }, i) => (
+                                <tr><td><span data-r={`j${i}`}>{company}</span></td><td>{role}</td><td>{start}</td><td>{end ?? __("Today")}</td></tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="fin">
+                    <h2 class="piece drag" data-f="h">{__("Experience")}</h2>
+                    <ol class="jobs" id="jobs" style="list-style:none">
+                        {jobs.map(({ company, role, period, style }, i) => (
+                            <li class="job piece" data-f={`j${i}`} style={style}><i class="bar"></i><div><b>{company}</b><span>{role}, <em style="font-style:normal">{period}</em></span></div></li>
+                        ))}
+                    </ol>
+                    <ul class="years piece" data-f="years" aria-hidden="true">
+                        {[0, 1, 2, 3].map((n) => <li>{firstYear + n}</li>)}<li>{__("Today")}</li>
+                    </ul>
+                </div>
+                <div class="cursors" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="scene" id="contact" style="--len:420" aria-label={__("Contact")}>
+            <div class="stage">
+                <div class="paint"></div>
+                <div class="marquee"></div>
+                <div class="raw" aria-hidden="true">
+                    <h2 data-r="h">{__("Shall we build yours?")}</h2>
+                    <p data-r="p">{__("I reply within 24 hours.")}</p>
+                    <p><button data-r="mail" tabindex="-1">{email}</button></p>
+                    <ul>{links.map(({ label }, i) => <li><a data-r={`k${i}`}>{label}</a></li>)}</ul>
+                </div>
+                <div class="cross" aria-hidden="true"><i style="left:71%;top:31%"></i><i style="left:27%;top:24%"></i><i style="left:64%;top:77%"></i><i style="left:18%;top:63%"></i></div>
+                <div class="fin">
+                    <div class="hi"><h2 class="piece drag" data-f="h">{__("Shall we build yours?")}</h2><p class="piece drag" data-f="p">{__("I reply within 24 hours.")}</p></div>
+                    <a class="mail piece drag" data-f="mail" href={`mailto:${email}`}>{email}</a>
+                    <div class="lo">
+                        <ul class="links">
+                            {links.map(({ label, href, external, lang }, i) => (
+                                <li><a class="piece drag" data-f={`k${i}`} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} hreflang={lang} lang={lang}>{label}</a></li>
+                            ))}
+                        </ul>
+                        <button class="btn publish" disabled>{__("Publish the site")}</button><button class="btn again" type="button">{__("See how it was built")}</button>
+                    </div>
+                </div>
+                <div class="cursors" aria-hidden="true"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Code panel -->
+    <aside id="dev" aria-label={__("Site construction")}>
+        <header><span id="file">hero.astro</span><span id="pct">0 %</span></header>
+        <div id="prog"><i></i></div>
+        <div id="code" aria-hidden="true"></div>
+        <div id="err" role="status"><b></b><p></p><button type="button">{__("Fix it")}</button></div>
+        <ul id="log" aria-hidden="true"></ul>
+        <ul id="play" aria-label={__("Things to play with")}>
+            <li><button type="button" data-m="move"><i></i><span>{__("Move a piece")}</span><span>{__("Move")}</span></button></li>
+            <li><button type="button" data-m="talk"><i></i><span>{__("Talk to the team")} <kbd>/</kbd></span><span>{__("Talk")}</span></button></li>
+            <li><button type="button" data-m="force"><i></i><span>{__("Use the Force")}</span><span>{__("Force")}</span></button></li>
+            <li><button type="button" data-m="publish"><i></i><span>{__("Publish the site yourself")}</span><span>{__("Publish")}</span></button></li>
+        </ul>
+        <footer><button class="plain" id="skip" type="button">{__("See the finished site")}</button></footer>
+    </aside>
+
+    <!-- Visitors, the visitor's own cursor and the 3 a.m. music room -->
+    <div id="live" aria-hidden="true"></div>
+    <div id="me"><i class="blade"></i><div class="tag"><span>{__("You")}</span><input maxlength="60" placeholder={__("Type and press Enter")} aria-label={__("Message for the team")} /></div></div>
+    <button id="psst" type="button" tabindex="-1" aria-label={__("3 a.m. is calling you: see the music I work to")}><span class="dj"></span><span class="tag"><span>{__("3 a.m.")}</span><i></i></span></button>
+    <dialog id="room" aria-labelledby="rt">
+        <div class="in">
+            <header><span class="dj"></span><div><h2 id="rt">{__("What I work to at 3 a.m.")}</h2><p>{__("With these songs the magic never runs out. Tap a cover and hear ten seconds.")}</p></div></header>
+            <section id="spotify" hidden>
+                <a class="cover" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="disc"><img alt="" /></span><img class="art" alt="" /></a>
+                <div><span class="state"></span><b></b><span class="who"></span><a class="open" target="_blank" rel="noopener">{__("Open in Spotify")}</a></div>
+                <p class="quip"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z"></path></svg><span><b>{__("3 a.m.")}</b><i></i></span></p>
+            </section>
+            <ol id="songs">
+                {songs.map(({ title, artist, note, cover, url }, i) => (
+                    <li><button type="button" class="cover" aria-label={__("Listen to :title, by :artist", { title, artist })} aria-describedby={`note-${i}`}><span class="disc"><img src={cover} loading="lazy" alt="" /></span><img class="art" src={cover} loading="lazy" alt="" /><span class="bar"><i></i></span></button><div data-error={__("It didn’t load. Check your connection.")}><b>{title}</b><span>{artist}</span><a href={url} target="_blank" rel="noopener">{__("Hear the full song")}</a><p class="quip" id={`note-${i}`}><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2.2 2.2 19.6 8.7l-7.4 3.1-3.3 7.6z"></path></svg><span><b>{__("3 a.m.")}</b>{__(note)}</span></p></div></li>
+                ))}
+            </ol>
+            {playlist && <p class="playlist">{__("I wish I could fit all my music here. I’m leaving you a playlist in case you’re curious.")} <a href={playlist} target="_blank" rel="noopener">{__("Open my playlist")}</a></p>}
+            <button class="back" type="button">{__("Back to the site")}</button>
+        </div>
+    </dialog>
+
+    <!-- Project details -->
+    <dialog id="dlg" aria-labelledby="dt">
+        <div class="sheet">
+            <div class="pics"><img alt="" /><img alt="" /></div>
+            <div class="txt"><h3 id="dt"></h3><p id="dd"></p><p id="ds"></p><a class="btn" target="_blank" rel="noopener"></a><a class="case">{__("View case study")}</a><button class="close" type="button">{__("Close")}</button></div>
+        </div>
+    </dialog>
+
+    <!-- Site published -->
+    <div id="ship" role="dialog" aria-modal="true" aria-label={__("Site published")}>
+        <div class="end">
+            <h2>{__("The whole team was me.")}</h2>
+            <p>{__("Design, frontend, backend, QA and the one at 3 a.m. The client really was someone else.")}</p>
+            <div class="row"><a class="btn" href={`mailto:${email}`}>{__("Write to me")}</a><button class="btn alt" type="button" id="see">{__("See the published site")}</button></div>
+        </div>
+    </div>
+
+    <script is:inline type="application/json" id="construction-data" set:html={data} />
+    <script>
+        import "@/scripts/construction/index.js";
+    </script>
 </Layout>

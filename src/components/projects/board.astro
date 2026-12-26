@@ -1,0 +1,122 @@
+---
+// The screens of a project on a canvas, like an open design file. The camera
+// moves to the screen you open (src/scripts/board.ts). Without JavaScript it
+// is a plain gallery: every position is computed here.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { CAST } from "@/scripts/construction/cast.js";
+import Cursor from "@/components/cursor.astro";
+import { useTranslations } from "@/i18n";
+
+interface Props {
+    name: string;
+    screens: ImageMetadata[];
+    phones: ImageMetadata[];
+    // Jokes of the team: who says it and on which screenshot (1 is the cover)
+    notes: { by: keyof typeof CAST; on: number; text: string }[];
+}
+
+const { name, screens, phones, notes } = Astro.props;
+const __ = useTranslations(Astro.currentLocale);
+
+interface Frame {
+    image: ImageMetadata;
+    // Width / height
+    ratio: number;
+    phone: boolean;
+    alt: string;
+    note?: Props["notes"][number];
+}
+
+// The cover is already at the top of the page, so the board starts at the second one
+const wide: Frame[] = screens.slice(1).map((image, i) => ({
+    image,
+    ratio: image.width / image.height,
+    phone: false,
+    alt: __(":name — screenshot :number of :total", { name, number: i + 2, total: screens.length }),
+    note: notes.find((note) => note.on === i + 2),
+}));
+const tall: Frame[] = phones.map((image, i) => ({
+    image,
+    ratio: image.width / image.height,
+    phone: true,
+    alt: __(":name — mobile screenshot :number of :total", { name, number: i + 1, total: phones.length }),
+}));
+
+const sum = (row: Frame[]) => row.reduce((total, frame) => total + frame.ratio, 0);
+
+// Two rows on a computer: each phone goes to the shortest row
+const half = Math.ceil(wide.length / 2);
+const desktop = [wide.slice(0, half), wide.slice(half)];
+for (const phone of tall) desktop[sum(desktop[0]) < sum(desktop[1]) ? 0 : 1].push(phone);
+
+// On a phone: one or two screens, all the phones together, and the rest in pairs
+const first = wide.length % 2 || 2;
+const mobile = [wide.slice(0, first), tall];
+for (let i = first; i < wide.length; i += 2) mobile.push(wide.slice(i, i + 2));
+
+// Every row takes the full width. The result is in % of the board, plus its ratio
+function arrange(rows: Frame[][], gap: number) {
+    const places = new Map<Frame, { x: number; y: number; w: number; h: number }>();
+    let y = 0;
+    for (const row of rows.filter((row) => row.length)) {
+        const h = (100 - gap * (row.length - 1)) / sum(row);
+        let x = 0;
+        for (const frame of row) {
+            places.set(frame, { x, y, w: h * frame.ratio, h });
+            x += h * frame.ratio + gap;
+        }
+        y += h + gap;
+    }
+    const height = y - gap;
+    const css = (frame: Frame, prefix = "") => {
+        const { x, y, w, h } = places.get(frame)!;
+        return `--${prefix}x:${x.toFixed(3)}%;--${prefix}y:${((y / height) * 100).toFixed(3)}%;--${prefix}w:${w.toFixed(3)}%;--${prefix}h:${((h / height) * 100).toFixed(3)}%;`;
+    };
+    const last = (frame: Frame) => places.get(frame)!.x + places.get(frame)!.w > 99;
+    return { css, last, ratio: (100 / height).toFixed(4) };
+}
+
+const large = arrange(desktop, 2.6);
+const small = arrange(mobile, 5);
+// In reading order, which is also the order of "Next"
+const frames = desktop.flat();
+---
+
+<section class="board" id="board" aria-labelledby="board-title" style={`--ratio:${large.ratio};--m-ratio:${small.ratio}`}>
+    <header>
+        <h2 id="board-title">{__("The screens")}</h2>
+        <p class="hint">{__("Open one to see it up close.")}<span>{" "}{__("You can also move them around.")}</span></p>
+    </header>
+
+    <div class="view">
+        <ul class="world">
+            {frames.map((frame) => (
+                <li class:list={["frame", { phone: frame.phone }]} style={large.css(frame) + small.css(frame, "m-")}>
+                    <button type="button" data-size={`${frame.image.width} × ${frame.image.height}`}>
+                        <Image
+                            src={frame.image}
+                            alt={frame.alt}
+                            widths={frame.phone ? [320, 640] : [480, 960, 1440]}
+                            sizes={frame.phone ? "(max-width: 899px) 30vw, 14vw" : "(max-width: 899px) 92vw, 32vw"}
+                            loading="lazy"
+                            draggable="false"
+                        />
+                    </button>
+                    {frame.note && <Cursor by={frame.note.by} text={frame.note.text} class={large.last(frame) ? "edge" : undefined} />}
+                </li>
+            ))}
+        </ul>
+
+        <div class="tools" hidden>
+            <button type="button" data-go="-1">{__("Previous")}</button>
+            <output aria-live="polite"></output>
+            <button type="button" data-go="1">{__("Next")}</button>
+            <button type="button" data-go="0">{__("See them all")}</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    import "@/scripts/board";
+</script>

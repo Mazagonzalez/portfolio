@@ -1,5 +1,5 @@
 // Branded Open Graph images (1200×630), generated at build time.
-// /og/index.png, /og/about.png, /og/projects/<slug>.png, … and the Spanish
+// /og/index.png, /og/about.png, /og/projects.png, /og/projects/<slug>.png, … and the Spanish
 // ones under /og/es/ (texts translated with src/i18n, like the pages)
 import type { APIRoute, GetStaticPaths, ImageMetadata } from "astro";
 import { readFile } from "node:fs/promises";
@@ -7,22 +7,19 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import sharp from "sharp";
 
-import { getProjects, categoryLabels } from "@/data/projects";
-import { getPosts, getTags, formatDate } from "@/data/blog";
-import { featuredSkills } from "@/data/skills";
+import { getCaseStudies } from "@/data/projects";
+import { ARROW, CAST } from "@/scripts/construction/cast.js";
 import { useTranslations, defaultLocale, locales, type Locale } from "@/i18n";
 
 interface OgPage {
-    eyebrow: string;
     title: string;
     description: string;
-    tags: string[];
-    // Absolute path to a screenshot shown on the right
+    // Background
+    color: string;
+    // Absolute path to a screenshot. Without it, the portrait is shown
     cover?: string;
-    // Name in the bottom-right corner (off when the title already is the name)
-    signature?: boolean;
-    // Smaller headline for long titles (blog posts)
-    compact?: boolean;
+    // The cursor of the team that signs the image
+    by: keyof typeof CAST;
 }
 
 // Astro keeps each image's file path in a non-enumerable `fsPath` property.
@@ -31,12 +28,9 @@ interface OgPage {
 const sourcePath = (image?: ImageMetadata) => (image as (ImageMetadata & { fsPath?: string }) | undefined)?.fsPath;
 
 export const getStaticPaths = (async () => {
-    const projects = await getProjects();
-    const posts = await getPosts();
-    const topSkills = featuredSkills[0].map((skill) => skill.name);
+    const projects = await getCaseStudies();
 
-    // Every page in one language. Blog posts are written in English, so
-    // their /es page reuses the English image
+    // Every page in one language
     const pagesIn = (locale: Locale): { slug: string; page: OgPage }[] => {
         const __ = useTranslations(locale);
 
@@ -44,67 +38,38 @@ export const getStaticPaths = (async () => {
             {
                 slug: "index",
                 page: {
-                    eyebrow: __("Frontend Developer"),
                     title: "Carlos Maza",
                     description: __("Building fast, thoughtful web experiences from Barranquilla, Colombia."),
-                    tags: topSkills,
-                    signature: false,
+                    color: "#ffbf2b",
+                    by: "Frontend",
                 },
             },
             {
                 slug: "about",
                 page: {
-                    eyebrow: __("About"),
-                    title: __("The long version"),
+                    title: `${__("Almost an")} ${__("accountant")}`,
                     description: __("From planning to study Accounting to becoming a frontend developer, almost by accident."),
-                    tags: ["Barranquilla, CO", "Frontend", "Per aspera ad astra"],
+                    color: "#ff9eb5",
+                    by: "Junior 2023",
                 },
             },
             {
                 slug: "projects",
                 page: {
-                    eyebrow: __("Projects"),
-                    title: __("Things I've built"),
-                    description: __("Products and platforms from landing pages to full apps and ecommerce sites."),
-                    tags: ["Landings", "Apps", "Ecommerce"],
+                    title: __("All projects"),
+                    description: __("Every site, app and store I have built, from a finance platform to a board game shop."),
+                    color: "#a78bfa",
+                    by: "Final commit",
                 },
             },
-            {
-                slug: "skills",
-                page: {
-                    eyebrow: __("Skills"),
-                    title: __("My toolbox"),
-                    description: __("Technologies and tools I use day-to-day, from frontend frameworks to AI-assisted workflows."),
-                    tags: featuredSkills.flat().slice(0, 6).map((skill) => skill.name),
-                },
-            },
-            {
-                slug: "blog",
-                page: {
-                    eyebrow: "Blog",
-                    title: __("Notes & write-ups"),
-                    description: __("Frontend, the tools I use every day and the small details that make an interface feel finished."),
-                    tags: getTags(posts).slice(0, 5),
-                },
-            },
-            ...(locale === defaultLocale ? posts : []).map(({ id, data }) => ({
-                slug: `blog/${id}`,
-                page: {
-                    eyebrow: `Blog · ${formatDate(data.pubDate)}`,
-                    title: data.title,
-                    description: data.description,
-                    tags: data.tags,
-                    compact: true,
-                },
-            })),
             ...projects.map(({ id, data }) => ({
                 slug: `projects/${id}`,
                 page: {
-                    eyebrow: __(categoryLabels[data.category]),
                     title: data.name,
                     description: data.description && __(data.description),
-                    tags: data.stack,
+                    color: data.accent,
                     cover: sourcePath(data.images[0]),
+                    by: "Design" as const,
                 },
             })),
         ];
@@ -112,7 +77,8 @@ export const getStaticPaths = (async () => {
 
     return locales.flatMap((locale) => {
         const prefix = locale === defaultLocale ? "" : `${locale}/`;
-        return pagesIn(locale).map(({ slug, page }) => ({ params: { slug: `${prefix}${slug}` }, props: { page } }));
+        const __ = useTranslations(locale);
+        return pagesIn(locale).map(({ slug, page }) => ({ params: { slug: `${prefix}${slug}` }, props: { page, name: __(page.by) } }));
     });
 }) satisfies GetStaticPaths;
 
@@ -123,45 +89,34 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, pr
     props: { style, children, ...props },
 });
 
-const fontFile = (weight: number) =>
-    readFile(`node_modules/@fontsource/geist-sans/files/geist-sans-latin-${weight}-normal.woff`);
-
-const fonts = Promise.all([400, 500, 700].map(async (weight) => ({
-    name: "Geist",
-    data: await fontFile(weight),
-    weight: weight as 400 | 500 | 700,
+const font = async (name: string, weight: 500 | 800) => ({
+    name,
+    data: await readFile(`node_modules/@fontsource/${name.toLowerCase()}/files/${name.toLowerCase()}-latin-${weight}-normal.woff`),
+    weight,
     style: "normal" as const,
-})));
+});
+const fonts = Promise.all([font("Anybody", 800), font("Onest", 500)]);
 
-// Long texts would push the footer out of the card
+// Long texts would run over the picture
 const truncate = (text: string, max: number) =>
     text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")}…` : text;
 
-const toDataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
+const toDataUrl = (data: Buffer, type = "png") => `data:image/${type};base64,${data.toString("base64")}`;
 
-// Blurred aurora glow in the site's colors, rendered once and reused
-const auroraSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <rect width="1200" height="630" fill="#0b0b0f"/>
-    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter>
-    <g filter="url(#blur)">
-        <ellipse cx="120" cy="-40" rx="420" ry="260" fill="#7E57C7" opacity="0.9"/>
-        <ellipse cx="640" cy="-80" rx="380" ry="200" fill="#1D93C2" opacity="0.7"/>
-        <ellipse cx="1160" cy="-20" rx="360" ry="240" fill="#7453ED" opacity="0.85"/>
-        <ellipse cx="1150" cy="680" rx="380" ry="200" fill="#7453ED" opacity="0.4"/>
-    </g>
-</svg>`;
+// The top-left corner is where screenshots have the logo and headline
+const picture = (path: string) =>
+    sharp(path).resize(1120, 700, { fit: "cover", position: "left top" }).png().toBuffer().then((data) => toDataUrl(data));
 
-const aurora = sharp(Buffer.from(auroraSvg)).png().toBuffer().then(toDataUrl);
+// The drawing is black on white: multiplied, the paper takes the color behind it
+const portrait = async (color: string) => {
+    const ink = await sharp("src/assets/profile/avatar-ink.webp").resize(720, 720).flatten({ background: "#fff" }).toBuffer();
+    return toDataUrl(await sharp({ create: { width: 720, height: 720, channels: 3, background: color } }).composite([{ input: ink, blend: "multiply" }]).png().toBuffer());
+};
 
-async function coverDataUrl(path: string) {
-    // Keep the top-left corner, where screenshots usually have the logo and headline
-    const png = await sharp(path).resize(1120, 700, { fit: "cover", position: "left top" }).png().toBuffer();
-    return toDataUrl(png);
-}
-
-async function render({ eyebrow, title, description, tags, cover, signature = true, compact = false }: OgPage) {
-    const image = cover ? await coverDataUrl(cover) : undefined;
-    const textWidth = image ? 560 : 960;
+async function render({ title, description, color, cover, by }: OgPage, name: string) {
+    // As big as the longest word and the number of lines (one per word) allow
+    const words = title.split(" ");
+    const size = Math.min(150, 900 / Math.max(...words.map((word) => word.length)), 300 / words.length);
 
     const tree = el("div", {
         width: 1200,
@@ -169,71 +124,45 @@ async function render({ eyebrow, title, description, tags, cover, signature = tr
         display: "flex",
         position: "relative",
         overflow: "hidden",
-        backgroundColor: "#0b0b0f",
-        fontFamily: "Geist",
-        color: "white",
+        backgroundColor: color,
+        fontFamily: "Onest",
+        color: "#1b1030",
     }, [
-        el("img", { position: "absolute", inset: 0, width: 1200, height: 630 }, undefined, { src: await aurora }),
-
-        image && el("img", {
-            position: "absolute",
-            right: -60,
-            top: 150,
-            width: 560,
-            height: 350,
-            objectFit: "cover",
-            borderRadius: 16,
-            border: "1px solid rgba(255, 255, 255, 0.15)",
-            boxShadow: "0 30px 60px rgba(0, 0, 0, 0.6)",
-        }, undefined, { src: image }),
-
         el("div", {
-            position: "relative",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            width: "100%",
-            padding: "64px 72px",
+            width: 650,
+            padding: "56px 0 56px 60px",
         }, [
-            // Brand
-            el("div", { display: "flex", alignItems: "center", gap: 16, fontSize: 26 }, [
-                el("span", { fontWeight: 700, letterSpacing: 2 }, "AMG"),
-                el("span", { width: 1, height: 26, backgroundColor: "rgba(255, 255, 255, 0.2)" }),
-                el("span", { color: "rgba(255, 255, 255, 0.5)" }, "amg-devel.vercel.app"),
-            ]),
-
-            // Headline
-            el("div", { display: "flex", flexDirection: "column", gap: 18, width: textWidth }, [
-                el("span", {
-                    fontSize: 22,
-                    fontWeight: 500,
-                    textTransform: "uppercase",
-                    letterSpacing: 4,
-                    color: "rgba(255, 255, 255, 0.55)",
-                }, eyebrow),
-                el("span", { fontSize: compact ? 60 : image ? 72 : 88, fontWeight: 700, lineHeight: 1.1 }, title),
-                description && el("span", {
-                    fontSize: 28,
-                    lineHeight: 1.4,
-                    color: "rgba(255, 255, 255, 0.7)",
-                }, truncate(description, 150)),
-            ]),
-
-            // Footer: tags + name
-            el("div", { display: "flex", alignItems: "center", justifyContent: "space-between" }, [
-                el("div", { display: "flex", gap: 10, maxWidth: textWidth, flexWrap: "wrap" }, tags.slice(0, 5).map((tag) =>
-                    el("span", {
-                        padding: "8px 18px",
-                        borderRadius: 999,
-                        fontSize: 20,
-                        color: "rgba(255, 255, 255, 0.75)",
-                        backgroundColor: "rgba(255, 255, 255, 0.06)",
-                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                    }, tag),
-                )),
-                !image && signature && el("span", { fontSize: 22, flexShrink: 0, color: "rgba(255, 255, 255, 0.5)" }, "Carlos Maza"),
+            el("span", { fontFamily: "Anybody", fontWeight: 800, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.025em" }, title),
+            el("div", { display: "flex", flexDirection: "column", gap: 20, fontSize: 30, lineHeight: 1.35 }, [
+                description && el("span", {}, truncate(description, 120)),
+                el("span", { fontSize: 24 }, "amg-devel.vercel.app"),
             ]),
         ]),
+
+        cover
+            ? el("img", { position: "absolute", left: 730, top: 90, width: 720, height: 450, borderRadius: 18 }, undefined, { src: await picture(cover) })
+            : el("img", { position: "absolute", left: 750, top: 120, width: 390, height: 390, borderRadius: 32 }, undefined, {
+                src: await portrait(color === "#ffbf2b" ? "#ff9eb5" : "#ffbf2b"),
+            }),
+
+        // The cursor
+        el("img", { position: "absolute", left: 905, top: 470, width: 46, height: 46 }, undefined, {
+            src: toDataUrl(Buffer.from(ARROW.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll("currentColor", CAST[by])), "svg+xml"),
+        }),
+        el("span", {
+            position: "absolute",
+            left: 940,
+            top: 510,
+            padding: "10px 20px 12px",
+            borderRadius: "5px 24px 24px 24px",
+            border: "3px solid #fff",
+            backgroundColor: CAST[by],
+            color: "#fff",
+            fontSize: 28,
+        }, name),
     ]);
 
     const svg = await satori(tree as never, { width: 1200, height: 630, fonts: await fonts });
@@ -241,7 +170,7 @@ async function render({ eyebrow, title, description, tags, cover, signature = tr
 }
 
 export const GET: APIRoute = async ({ props }) => {
-    const png = await render(props.page as OgPage);
+    const png = await render(props.page as OgPage, props.name);
 
     return new Response(new Uint8Array(png), {
         headers: { "Content-Type": "image/png" },

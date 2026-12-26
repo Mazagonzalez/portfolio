@@ -1,0 +1,34 @@
+/* Shared by the home page and the case studies: palette, fonts and buttons */
+:root {
+    --mango: #ffbf2b;
+    --guava: #ff9eb5;
+    --ink: #1b1030;
+    --display: var(--font-anybody);
+    --text: var(--font-onest);
+}
+* {
+    box-sizing: border-box;
+}
+:focus-visible {
+    outline: 3px solid #1763e6;
+    outline-offset: 4px;
+}
+.btn {
+    display: inline-block;
+    font: 600 17px/1 var(--text);
+    padding: 17px 24px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff !important;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+}
+.btn.alt {
+    background: transparent;
+    color: var(--ink) !important;
+}
+.btn:hover {
+    background: #fff;
+    color: var(--ink) !important;
+}
