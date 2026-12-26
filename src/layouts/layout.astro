@@ -30,7 +30,7 @@ const alternates = Astro.props.noindex ? [] : getAlternates(Astro.url.pathname, 
 			<ClientRouter transition:persist />
 
 			<!-- Fonts (self-hosted, see `fonts` in astro.config.mjs) -->
-			<Font cssVariable="--font-franklin" preload={[{ style: "normal", weight: "400" }, { style: "normal", weight: "900" }]} />
+			<Font cssVariable="--font-franklin" preload={[{ style: "normal", weight: "400" }]} />
 			<Font cssVariable="--font-geist-mono" preload={[{ style: "normal", weight: "400" }]} />
 		</Head>
 	</head>
@@ -59,10 +59,6 @@ const alternates = Astro.props.noindex ? [] : getAlternates(Astro.url.pathname, 
 		<EasterEgg />
 
 		<VercelInsights />
-
-		<script>
-			import "@/scripts/reveal";
-		</script>
 	</body>
 </html>
 

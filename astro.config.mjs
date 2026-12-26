@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, envField, fontProviders } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
@@ -9,19 +9,9 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   site: "https://amg-devel.vercel.app",
 
-  // Pages stay static; only routes with `prerender = false` (the Spotify
-  // endpoint and the 404, which picks its language from the URL) run as
-  // Vercel functions
+  // Pages stay static; only the 404 (`prerender = false`), which picks its
+  // language from the URL, runs as a Vercel function
   adapter: vercel(),
-
-  env: {
-    schema: {
-      // Optional: without them the "now playing" widget simply stays hidden
-      SPOTIFY_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
-      SPOTIFY_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
-      SPOTIFY_REFRESH_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
-    },
-  },
 
   vite: {
     plugins: [tailwindcss()],
@@ -54,7 +44,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: "Libre Franklin",
       cssVariable: "--font-franklin",
-      weights: [300, 400, 500, 700, 900],
+      weights: [300, 400, 500, 700],
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
     },

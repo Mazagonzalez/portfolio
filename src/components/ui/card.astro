@@ -1,37 +1,27 @@
 ---
 const {
     headerContent = true,
-    link = false,
     height = 'h-80',
     title,
     component: Component,
-    overflow = true,
-    footerContent = false,
-    headingLevel = 'h2'
+    overflow = true
 } = Astro.props;
 
 const hasHeading = headerContent && title;
 
-let ComponentMain = link ? 'a' : hasHeading ? 'section' : 'div';
-const Heading = headingLevel;
+const ComponentMain = hasHeading ? 'section' : 'div';
 ---
 
-<ComponentMain
-    {...(link && { href: link })}
-    class:list={[height, `w-full box-gen p-5 ${link ? 'transition-all duration-300 hover:border-white/20!' : ''}`]}
->
+<ComponentMain class:list={[height, "w-full box-gen p-5"]}>
     {headerContent && (
         <div class="row items-center justify-between gap-3">
             <div class="w-fit! box-gen row items-center gap-1 rounded-full! py-1 px-3">
                 <Component class="size-4 stroke-white" />
 
-                <Heading class="text-sm font-normal">
+                <h2 class="text-sm font-normal">
                     {title}
-                </Heading>
+                </h2>
             </div>
-
-            <!-- Optional extra info on the right of the header -->
-            <slot name="header-extra" />
         </div>
     )}
 
@@ -39,9 +29,5 @@ const Heading = headingLevel;
         <div class={`${overflow === true ? '' : 'overflow-y-auto scrollbar'}`}>
             <slot name="content" />
         </div>
-
-        {footerContent && (
-            <slot name="footer" />
-        )}
     </div>
 </ComponentMain>

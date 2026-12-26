@@ -16,7 +16,7 @@ import { getProjects } from "@/data/projects";
 const __ = useTranslations(Astro.currentLocale);
 
 // Counted from the data, so they stay true as experience and projects grow
-const firstYear = Math.min(...experience.map((item) => Number(item.period.slice(0, 4))));
+const firstYear = Math.min(...experience.map((item) => item.start));
 const projects = await getProjects();
 
 const stats = [

@@ -2,7 +2,7 @@
 //
 //   const __ = useTranslations(Astro.currentLocale);
 //   __("Download CV")                         "Descargar CV" on /es pages
-//   __("Replies within :time", { time: "24h" })
+//   __("since :year", { year: 2025 })          "desde 2025"
 //
 // English needs no file, and a missing translation falls back to the English
 // text instead of breaking. `pnpm i18n:check` lists missing and unused keys.
@@ -38,7 +38,7 @@ export function stripLocale(path: string) {
     return path.replace(prefix, "") || "/";
 }
 
-export function isTranslated(path: string) {
+function isTranslated(path: string) {
     const page = stripLocale(path);
     return !englishOnly.some((route) => page === route || page.startsWith(`${route}/`));
 }

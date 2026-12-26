@@ -14,7 +14,6 @@ interface Star {
 
 export interface Sky {
     warp(on: boolean): void;
-    destroy(): void;
 }
 
 const TAU = Math.PI * 2;
@@ -133,13 +132,6 @@ export function createSky(canvas: HTMLCanvasElement): Sky {
     return {
         warp(on) {
             warpTarget = on && !reducedMotion.matches ? 1 : 0;
-        },
-        destroy() {
-            cancelAnimationFrame(animId);
-            window.removeEventListener("resize", resize);
-            window.removeEventListener("scroll", redraw);
-            document.removeEventListener("visibilitychange", sync);
-            reducedMotion.removeEventListener("change", sync);
         },
     };
 }

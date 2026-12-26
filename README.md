@@ -25,9 +25,7 @@ pnpm preview   # serve the production build
 ## Project structure
 
 ```text
-public/
-└── images/
-    └── companies/  logos for the experience list
+public/             CV, favicon and the default social image
 src/
 ├── assets/
 │   └── projects/   project screenshots (optimized by Astro)
@@ -36,7 +34,6 @@ src/
 │   ├── blog/         post metadata (date, reading time, AI label)
 │   ├── icons/        SVG icons (skills/ for tech logos)
 │   ├── layout/       navbar and footer
-│   ├── sections/     page sections (home/)
 │   └── ui/           reusable pieces: card, carousel
 ├── content/
 │   ├── blog/       one Markdown file per post
@@ -60,20 +57,6 @@ each section needs the browser's default styles.
 - `src/scripts/construction/index.js` is the engine, where everything depends on
   the scroll position. `intro.js` is the opening meeting.
 - The 3 a.m. songs are in `src/data/songs.ts`.
-
-## Spotify "now playing"
-
-`now-playing.astro` shows what I'm listening to on Spotify (or the last track
-played). No page uses it at the moment. It is served by `src/pages/api/now-playing.ts`, which runs as a Vercel function
-(like the 404 page). Without credentials the widget just stays hidden.
-
-1. Create an app at the [Spotify dashboard](https://developer.spotify.com/dashboard)
-   with the Redirect URI `http://127.0.0.1:8888/callback`.
-2. Copy `.env.example` to `.env` and fill in `SPOTIFY_CLIENT_ID` and
-   `SPOTIFY_CLIENT_SECRET`.
-3. Run `pnpm spotify:auth`, open the URL it prints and accept. Paste the
-   refresh token it gives you into `.env`.
-4. Add the three variables in Vercel → Settings → Environment Variables.
 
 ## Blog
 
@@ -120,6 +103,16 @@ products. The script only sends public info (the persona and post titles).
 Every pull request runs `.github/workflows/check.yml`: a clean `pnpm install --frozen-lockfile`, a
 type check (`pnpm check`) and a full build. If either step fails, the PR
 shows a red check before anything reaches `main`.
+
+## Design versions
+
+Every design that gets replaced is kept as a tag, so its code can leave the
+repo: `v1` is the dark portfolio with glass cards and `v2` the Star Wars home.
+
+```sh
+git switch --detach v1   # look at an old design
+git switch -             # come back
+```
 
 ## Adding a project
 

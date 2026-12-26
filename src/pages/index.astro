@@ -8,7 +8,7 @@ import Layout from "@/layouts/construction.astro";
 import avatarInk from "@/assets/profile/avatar-ink.webp";
 import { experience } from "@/data/experience";
 import { categoryLabels, getProjects } from "@/data/projects";
-import { sabers } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 import { email, socialLinks } from "@/data/social";
 import { songs } from "@/data/songs";
 import { getAlternates, getLocale, localizePath, useTranslations } from "@/i18n";
@@ -43,13 +43,13 @@ const projects = await Promise.all(
 );
 
 let word = 0;
-const groups = sabers.map((group) => ({ name: __(group.name), skills: group.skills.map(({ name }) => ({ name, id: `w${word++}` })) }));
+const groups = skillGroups.map((group) => ({ name: __(group.name), skills: group.skills.map(({ name }) => ({ name, id: `w${word++}` })) }));
 
 // The experience axis goes from the first job (0) to today (1)
 const firstYear = Math.min(...experience.map((job) => job.start));
 const onAxis = (year?: number) => (year ? (year - firstYear) / 3.96 : 1);
 const jobs = experience.map((job) => ({
-    company: job.shortName,
+    company: job.company,
     role: __(job.role),
     start: job.start,
     end: job.end,
