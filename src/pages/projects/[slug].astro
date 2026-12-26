@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 import Layout from "@/layouts/page.astro";
 import Top from "@/components/layout/top.astro";
 import Board from "@/components/projects/board.astro";
@@ -31,9 +32,10 @@ const stores = [["App Store", data.appStore], ["Google Play", data.playStore]].f
 
 // The board goes between the first section of the case study and the rest, so
 // the Markdown is split at its "##" headings
-const [opening, ...story] = (project.rendered?.html ?? "").split(/(?=<h2)/).filter((part) => part.trim());
-// Case studies are written in English
-const storyLang = locale === defaultLocale ? undefined : defaultLocale;
+const translated = locale === "es" ? await getEntry("projectsEs", project.id) : undefined;
+const [opening, ...story] = ((translated ?? project).rendered?.html ?? "").split(/(?=<h2)/).filter((part) => part.trim());
+// Without a translation the English text is shown, and marked as such
+const storyLang = locale === defaultLocale || translated ? undefined : defaultLocale;
 
 const projects = await getCaseStudies();
 const next = projects[(projects.findIndex(({ id }) => id === project.id) + 1) % projects.length];

@@ -33,4 +33,10 @@ const projects = defineCollection({
         }),
 });
 
-export const collections = { projects };
+// The text of each case study in Spanish: same file name as its project, no frontmatter
+const projectsEs = defineCollection({
+    loader: glob({ pattern: "*.md", base: "./src/content/projects/es" }),
+    schema: z.object({}),
+});
+
+export const collections = { projects, projectsEs };
