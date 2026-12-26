@@ -126,9 +126,6 @@ main {
     outline-offset: 5px;
     z-index: 5;
 }
-.live .drag {
-    cursor: grab;
-}
 @media (hover: hover) {
     .live .drag:hover:not(.sel) {
         outline: 1.5px solid #1763e6;
@@ -136,7 +133,6 @@ main {
     }
 }
 .drag.held {
-    cursor: grabbing !important;
     z-index: 20;
 }
 /* ---------- cursors ---------- */
@@ -369,7 +365,7 @@ body:not(.live) .photo {
     flex-direction: column;
     min-height: 0;
     min-width: 0;
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 .card:focus-visible {
     outline: 3px solid #1763e6;
@@ -798,7 +794,7 @@ body:not(.live) .photo {
     padding: 11px 18px;
     background: #fff;
     color: var(--err);
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 #log {
     list-style: none;
@@ -846,7 +842,7 @@ body:not(.live) .photo {
     gap: 11px;
     padding: 7px 8px;
     border-radius: 8px;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     font-weight: 600;
 }
 #play button:hover {
@@ -903,7 +899,7 @@ body:not(.live) .photo {
 }
 .plain {
     all: unset;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     color: #fff;
     font-weight: 600;
     text-decoration: underline;
@@ -1031,7 +1027,7 @@ dialog::backdrop {
 }
 .close {
     all: unset;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1088,7 +1084,7 @@ dialog::backdrop {
     left: 0;
     bottom: calc(var(--bar) + 17svh);
     width: 74px;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     visibility: hidden;
     translate: -110% 0;
     transition:
@@ -1270,7 +1266,7 @@ dialog::backdrop {
     position: relative;
     width: var(--w);
     aspect-ratio: 1;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     margin-bottom: 16px;
 }
 .cover .art {
@@ -1440,7 +1436,7 @@ dialog::backdrop {
     position: sticky;
     bottom: 18px;
     z-index: 2;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     font: 600 17px/1 var(--text);
     background: #fff;
     color: var(--ink);
@@ -1923,7 +1919,7 @@ dialog::backdrop {
 }
 #plan button {
     all: unset;
-    cursor: pointer;
+    cursor: var(--cursor-link);
     font: 600 16px/1 var(--text);
     padding: 14px 20px;
     border-radius: 999px;

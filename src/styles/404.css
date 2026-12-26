@@ -23,11 +23,7 @@ main {
 }
 .digit {
     position: relative;
-    cursor: grab;
     touch-action: none;
-}
-.digit.held {
-    cursor: grabbing;
 }
 .digit .note {
     left: 46%;

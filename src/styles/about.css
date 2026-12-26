@@ -252,7 +252,7 @@ h1 .stretch {
     color: #1b1030;
     font: inherit;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--cursor-link);
 }
 .restored button:focus-visible {
     outline-color: #fff;
